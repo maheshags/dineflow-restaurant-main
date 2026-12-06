@@ -108,7 +108,7 @@ function MenuPage() {
   return (
     <>
       <TopNavbar title="Menu Management" subtitle={`${filtered.length} items`} />
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {/* Error State */}
         {error && (
           <div className="mb-6 p-4 rounded-lg bg-destructive/10 border border-destructive/20 flex items-center justify-between">
@@ -129,7 +129,7 @@ function MenuPage() {
           </div>
         ) : (
           <>
-            <div className="flex items-center justify-between mb-6">
+            <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <FilterBar searchValue={search} onSearchChange={setSearch} searchPlaceholder="Search menu items...">
             <SelectFilter 
               value={catFilter} 
@@ -143,7 +143,7 @@ function MenuPage() {
             <SelectFilter value={availFilter} onChange={setAvailFilter} placeholder="All Status" options={[{ value: 'available', label: 'Available' }, { value: 'unavailable', label: 'Unavailable' }]} />
           </FilterBar>
           <div className="flex items-center gap-2 shrink-0">
-            <div className="flex border border-input rounded-lg overflow-hidden">
+            <div className="flex border border-input rounded-xl overflow-hidden">
               <button onClick={() => setViewMode('grid')} className={`w-9 h-9 flex items-center justify-center ${viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:bg-accent'} transition-colors`}>
                 <Grid className="w-4 h-4" />
               </button>
@@ -151,7 +151,7 @@ function MenuPage() {
                 <List className="w-4 h-4" />
               </button>
             </div>
-            <button onClick={() => { setEditItem(null); setShowForm(true); }} className="h-9 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
+            <button onClick={() => { setEditItem(null); setShowForm(true); }} className="min-h-11 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-2">
               <Plus className="w-4 h-4" /> Add Item
             </button>
           </div>
@@ -159,10 +159,12 @@ function MenuPage() {
 
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {filtered.map(food => (
-              <div key={food.id} className="bg-card rounded-xl border border-border shadow-sm overflow-hidden hover:shadow-md transition-shadow group">
+            {filtered.length === 0 ? (
+              <p className="sm:col-span-2 lg:col-span-3 xl:col-span-4 rounded-2xl border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">No menu items match these filters.</p>
+            ) : filtered.map(food => (
+              <div key={food.id} className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden hover:-translate-y-0.5 hover:shadow-md transition-all group">
                 <div className="relative h-40 overflow-hidden">
-                  <img src={food.image} alt={food.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src={food.image} alt={food.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   {food.bestseller && (
                     <span className="absolute top-2 left-2 bg-primary text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                       <Star className="w-3 h-3" fill="currentColor" /> Bestseller
@@ -194,8 +196,9 @@ function MenuPage() {
             ))}
           </div>
         ) : (
-          <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
                   {['Image', 'Name', 'Category', 'Price', 'Stock', 'Rating', 'Status', 'Actions'].map(h => (
@@ -204,7 +207,11 @@ function MenuPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map(food => (
+                {filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="px-4 py-12 text-center text-sm text-muted-foreground">No menu items match these filters.</td>
+                  </tr>
+                ) : filtered.map(food => (
                   <tr key={food.id} className="border-b border-border/50 hover:bg-accent/30 transition-colors">
                     <td className="px-4 py-2"><img src={food.image} alt={food.name} className="w-10 h-10 rounded-lg object-cover" /></td>
                     <td className="px-4 py-2 font-medium text-foreground">{food.name}</td>
@@ -223,6 +230,7 @@ function MenuPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
           </>
@@ -252,18 +260,18 @@ function FoodForm({ item, categories, isSubmitting, onSave, onCancel }: { item: 
   const update = (key: string, value: any) => setForm(prev => ({ ...prev, [key]: value }));
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1">Name</label>
-          <input value={form.name || ''} onChange={e => update('name', e.target.value)} required className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/30" />
+          <label htmlFor="food-name" className="block text-sm font-medium text-foreground mb-2">Name</label>
+          <input id="food-name" value={form.name || ''} onChange={e => update('name', e.target.value)} required className="w-full h-12 rounded-xl border border-input bg-surface-elevated px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1">Category</label>
+          <label htmlFor="food-category" className="block text-sm font-medium text-foreground mb-2">Category</label>
           <select value={form.category || ''} onChange={e => {
             const category = categories.find(c => c.name === e.target.value);
             setForm(prev => ({ ...prev, category: e.target.value, categoryId: category?.id || '' }));
-          }} required className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/30">
+          }} id="food-category" required className="w-full h-12 rounded-xl border border-input bg-surface-elevated px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
             <option value="">Select category</option>
             {categories.map(c => (
               <option key={c.id} value={c.name}>{c.name}</option>
@@ -272,36 +280,42 @@ function FoodForm({ item, categories, isSubmitting, onSave, onCancel }: { item: 
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-foreground mb-1">Description</label>
-        <textarea value={form.description || ''} onChange={e => update('description', e.target.value)} rows={2} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring/30 resize-none" />
+        <label htmlFor="food-description" className="block text-sm font-medium text-foreground mb-2">Description</label>
+        <textarea id="food-description" value={form.description || ''} onChange={e => update('description', e.target.value)} rows={3} className="w-full rounded-xl border border-input bg-surface-elevated px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring/40 resize-none" />
       </div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1">Price (₹)</label>
-          <input type="number" value={form.price || ''} onChange={e => update('price', Number(e.target.value))} required className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/30" />
+          <label htmlFor="food-price" className="block text-sm font-medium text-foreground mb-2">Price (₹)</label>
+          <input id="food-price" type="number" value={form.price || ''} onChange={e => update('price', Number(e.target.value))} required className="w-full h-12 rounded-xl border border-input bg-surface-elevated px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1">Stock</label>
-          <input type="number" value={form.stock || ''} onChange={e => update('stock', Number(e.target.value))} className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/30" />
+          <label htmlFor="food-stock" className="block text-sm font-medium text-foreground mb-2">Stock</label>
+          <input id="food-stock" type="number" value={form.stock || ''} onChange={e => update('stock', Number(e.target.value))} className="w-full h-12 rounded-xl border border-input bg-surface-elevated px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-foreground mb-1">Image URL</label>
-          <input value={form.image || ''} onChange={e => update('image', e.target.value)} className="w-full h-10 rounded-lg border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/30" />
+          <label htmlFor="food-image" className="block text-sm font-medium text-foreground mb-2">Image URL</label>
+          <input id="food-image" value={form.image || ''} onChange={e => update('image', e.target.value)} className="w-full h-12 rounded-xl border border-input bg-surface-elevated px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
         </div>
       </div>
-      <div className="flex items-center gap-6">
-        <label className="flex items-center gap-2 cursor-pointer">
+      {form.image && (
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
+          <img src={form.image} alt="Food preview" loading="lazy" className="h-16 w-16 rounded-lg object-cover bg-surface-elevated" />
+          <p className="text-sm text-muted-foreground">Image preview</p>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <label className="flex min-h-11 items-center gap-2 cursor-pointer">
           <input type="checkbox" checked={form.availability ?? true} onChange={e => update('availability', e.target.checked)} className="w-4 h-4 rounded accent-primary" />
           <span className="text-sm">Available</span>
         </label>
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex min-h-11 items-center gap-2 cursor-pointer">
           <input type="checkbox" checked={form.bestseller ?? false} onChange={e => update('bestseller', e.target.checked)} className="w-4 h-4 rounded accent-primary" />
           <span className="text-sm">Bestseller</span>
         </label>
       </div>
       <div className="flex gap-3 pt-2">
-        <button type="button" onClick={onCancel} disabled={isSubmitting} className="flex-1 h-10 rounded-lg border border-input bg-background text-sm font-medium hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Cancel</button>
-        <button type="submit" disabled={isSubmitting} className="flex-1 h-10 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+        <button type="button" onClick={onCancel} disabled={isSubmitting} className="flex-1 min-h-11 rounded-xl border border-input bg-surface-elevated text-sm font-medium hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Cancel</button>
+        <button type="submit" disabled={isSubmitting} className="flex-1 min-h-11 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
           {isSubmitting ? (
             <>
               <Loader className="w-4 h-4 animate-spin" />

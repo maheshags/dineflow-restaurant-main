@@ -204,7 +204,7 @@ function DashboardHome() {
   return (
     <>
       <TopNavbar title="Dashboard" subtitle="Welcome back, Admin" />
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-6">
 
         {/* Error Banner */}
         {error && (
@@ -242,7 +242,7 @@ function DashboardHome() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-card rounded-xl border border-border p-5 shadow-sm"
+            className="bg-card rounded-2xl border border-border p-5 shadow-sm"
           >
             <h3 className="text-sm font-display font-semibold text-foreground mb-4">Revenue Overview</h3>
             <ResponsiveContainer width="100%" height={250}>
@@ -278,7 +278,7 @@ function DashboardHome() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="bg-card rounded-xl border border-border p-5 shadow-sm"
+            className="bg-card rounded-2xl border border-border p-5 shadow-sm"
           >
             <h3 className="text-sm font-display font-semibold text-foreground mb-4">Orders Trend</h3>
             <ResponsiveContainer width="100%" height={250}>
@@ -305,7 +305,7 @@ function DashboardHome() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-card rounded-xl border border-border p-5 shadow-sm"
+            className="bg-card rounded-2xl border border-border p-5 shadow-sm"
           >
             <h3 className="text-sm font-display font-semibold text-foreground mb-4">Top Selling Items</h3>
             {topSelling.length === 0 ? (
@@ -342,7 +342,7 @@ function DashboardHome() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="bg-card rounded-xl border border-border p-5 shadow-sm lg:col-span-2"
+            className="bg-card rounded-2xl border border-border p-5 shadow-sm lg:col-span-2"
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-display font-semibold text-foreground">Recent Orders</h3>
@@ -354,7 +354,7 @@ function DashboardHome() {
               <p className="text-sm text-muted-foreground text-center py-6">No orders yet.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full min-w-[34rem] text-sm">
                   <thead>
                     <tr className="border-b border-border">
                       <th className="text-left py-2 text-xs font-medium text-muted-foreground">Order ID</th>
@@ -394,7 +394,7 @@ function DashboardHome() {
             <Link
               key={action.label}
               to={action.to}
-              className="bg-card rounded-xl border border-border p-4 shadow-sm hover:shadow-md transition-shadow flex items-center gap-3 group"
+              className="bg-card rounded-2xl border border-border p-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all flex items-center gap-3 group"
             >
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${action.color}`}>
                 <action.icon className="w-5 h-5" />

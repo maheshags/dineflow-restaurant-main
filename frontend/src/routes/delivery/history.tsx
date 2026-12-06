@@ -29,32 +29,40 @@ function DeliveryHistory() {
         .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
 
     return (
-        <div className="px-4 pb-4">
-            <h1 className="font-display font-bold text-xl mb-4">Delivery History</h1>
+        <div className="px-5 pt-6 pb-6">
+            <div className="mb-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Your activity</p>
+                <h1 className="font-display font-bold text-2xl mt-1">Delivery history</h1>
+                <p className="text-sm text-muted-foreground mt-1">A record of your completed orders.</p>
+            </div>
             {completed.length === 0 ? (
-                <div className="rounded-2xl bg-[oklch(0.22_0.015_260)] border border-[oklch(0.28_0.015_260)] p-8 text-center text-sm text-[oklch(0.65_0.01_260)]">
-                    No completed deliveries yet.
+                <div className="rounded-2xl bg-card border border-border p-8 text-center">
+                    <div className="w-14 h-14 rounded-2xl bg-success/10 text-success flex items-center justify-center mx-auto mb-4">
+                        <CheckCircle2 className="w-7 h-7" />
+                    </div>
+                    <h2 className="font-semibold text-foreground">No completed deliveries yet</h2>
+                    <p className="text-sm text-muted-foreground mt-1">Your completed orders will appear here.</p>
                 </div>
             ) : (
                 <div className="space-y-3">
                     {completed.map(o => (
-                        <div key={o.id} className="rounded-xl bg-[oklch(0.22_0.015_260)] border border-[oklch(0.28_0.015_260)] p-4">
+                        <div key={o.id} className="rounded-2xl bg-card border border-border p-4 shadow-sm">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="text-xs text-[oklch(0.65_0.01_260)]">{o.id}</p>
-                                    <p className="font-semibold">{o.customerName}</p>
+                                    <p className="text-xs font-mono text-muted-foreground">#{o.id.slice(-6).toUpperCase()}</p>
+                                    <p className="font-semibold text-foreground mt-1">{o.customerName}</p>
                                 </div>
-                                <span className="inline-flex items-center gap-1 text-xs text-[oklch(0.7_0.16_145)]">
+                                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success bg-success/10 border border-success/15 rounded-full px-3 py-1.5">
                                     <CheckCircle2 className="w-3.5 h-3.5" /> Delivered
                                 </span>
                             </div>
-                            <div className="mt-2 flex items-start gap-1.5 text-xs text-[oklch(0.7_0.01_260)]">
+                            <div className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
                                 <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0 text-primary" />
                                 <span>{o.deliveryAddress}</span>
                             </div>
-                            <div className="mt-2 flex justify-between items-center text-xs">
-                                <span className="text-[oklch(0.65_0.01_260)]">{new Date(o.updatedAt).toLocaleString()}</span>
-                                <span className="inline-flex items-center font-semibold"><IndianRupee className="w-3 h-3" />{o.totalAmount}</span>
+                            <div className="mt-3 pt-3 border-t border-border flex justify-between items-center text-xs">
+                                <span className="text-muted-foreground">{new Date(o.updatedAt).toLocaleString()}</span>
+                                <span className="inline-flex items-center font-semibold text-foreground"><IndianRupee className="w-3 h-3" />{o.totalAmount}</span>
                             </div>
                         </div>
                     ))}

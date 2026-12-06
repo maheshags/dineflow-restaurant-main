@@ -226,7 +226,7 @@ function Checkout() {
 
     if (pageLoading) {
         return (
-            <div className="min-h-[80vh] flex items-center justify-center">
+            <div className="min-h-[80dvh] flex items-center justify-center">
                 <Loader2 className="w-8 h-8 text-primary animate-spin" />
             </div>
         );
@@ -239,8 +239,8 @@ function Checkout() {
                     <AlertCircle className="w-9 h-9 text-destructive" />
                 </div>
                 <h2 className="font-display font-bold text-lg mt-5 text-destructive">Error loading checkout</h2>
-                <p className="text-sm text-[oklch(0.6_0.01_260)] mt-1">{error}</p>
-                <button onClick={() => window.location.reload()} className="inline-block mt-6 px-6 py-3 rounded-full bg-[oklch(0.24_0.012_260)] text-sm font-semibold">
+                <p className="text-sm text-muted-foreground mt-1">{error}</p>
+                <button onClick={() => window.location.reload()} className="inline-block mt-6 min-h-11 px-6 rounded-full bg-surface-elevated border border-border text-sm font-semibold">
                     Retry
                 </button>
             </div>
@@ -249,7 +249,7 @@ function Checkout() {
 
     if (placed) {
         return (
-            <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 text-center">
+            <div className="min-h-[80dvh] flex flex-col items-center justify-center px-6 text-center">
                 <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
@@ -259,7 +259,7 @@ function Checkout() {
                     <CheckCircle2 className="w-14 h-14 text-success" />
                 </motion.div>
                 <h1 className="font-display font-bold text-2xl mt-6">Order Placed! 🎉</h1>
-                <p className="text-sm text-[oklch(0.65_0.01_260)] mt-2">Your delicious food is being prepared.</p>
+                <p className="text-sm text-muted-foreground mt-2">Your delicious food is being prepared.</p>
             </div>
         );
     }
@@ -267,18 +267,18 @@ function Checkout() {
     // Payment unavailable overlay
     if (paymentMethods.length === 0) {
         return (
-            <div className="min-h-screen bg-[oklch(0.16_0.012_260)] text-[oklch(0.95_0.005_260)] flex items-center justify-center px-6">
-                <div className="w-full max-w-[480px] bg-[oklch(0.18_0.012_260)] rounded-3xl shadow-2xl p-8 text-center">
+            <div className="min-h-[100dvh] bg-background text-foreground flex items-center justify-center px-6">
+                <div className="w-full max-w-[480px] bg-card border border-border rounded-2xl shadow-xl p-8 text-center">
                     <div className="w-20 h-20 rounded-full bg-destructive/20 flex items-center justify-center mx-auto mb-6">
                         <AlertCircle className="w-10 h-10 text-destructive" />
                     </div>
                     <h1 className="font-display font-bold text-xl mb-4">Payment Not Available</h1>
-                    <p className="text-sm text-[oklch(0.65_0.01_260)] leading-relaxed mb-6">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                         No payment methods are currently enabled. Please contact the restaurant directly to place your order.
                     </p>
                     <Link
                         to="/user/cart"
-                        className="inline-block px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
+                        className="inline-flex min-h-11 items-center px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
                     >
                         Go to Cart
                     </Link>
@@ -289,9 +289,9 @@ function Checkout() {
 
     return (
         <div>
-            <header className="sticky top-0 z-30 bg-[oklch(0.18_0.012_260)]/95 backdrop-blur-xl border-b border-[oklch(0.26_0.012_260)] px-5 pt-6 pb-3">
+            <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-5 pt-[calc(env(safe-area-inset-top)+1rem)] pb-3">
                 <div className="flex items-center gap-3">
-                    <Link to="/user/cart" className="w-9 h-9 rounded-full bg-[oklch(0.24_0.012_260)] flex items-center justify-center">
+                    <Link to="/user/cart" aria-label="Back to cart" className="w-11 h-11 rounded-xl bg-surface-elevated border border-border flex items-center justify-center">
                         <ArrowLeft className="w-4 h-4" />
                     </Link>
                     <h1 className="font-display font-bold text-lg flex-1">Checkout</h1>
@@ -304,29 +304,32 @@ function Checkout() {
                     <h2 className="font-display font-bold text-sm mb-2 flex items-center gap-1.5">
                         <MapPin className="w-4 h-4 text-primary" /> Delivery Details
                     </h2>
-                    <div className="space-y-3 bg-[oklch(0.22_0.012_260)] rounded-2xl p-4 border border-[oklch(0.26_0.012_260)]">
+                    <div className="space-y-3 bg-card rounded-2xl p-4 border border-border shadow-sm">
                         <div className="grid grid-cols-2 gap-3">
                             <input
                                 type="text"
                                 placeholder="Name"
+                                aria-label="Name"
                                 value={details.name}
                                 onChange={(e) => setDetails({...details, name: e.target.value})}
-                                className="w-full bg-[oklch(0.24_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 h-11 text-sm outline-none focus:border-primary transition-colors"
+                                className="w-full bg-surface-elevated border border-input rounded-xl px-4 h-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-colors"
                             />
                             <input
                                 type="tel"
+                                inputMode="tel"
                                 placeholder="Phone"
+                                aria-label="Phone number"
                                 value={details.phone}
                                 onChange={(e) => setDetails({...details, phone: e.target.value})}
-                                className="w-full bg-[oklch(0.24_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 h-11 text-sm outline-none focus:border-primary transition-colors"
+                                className="w-full bg-surface-elevated border border-input rounded-xl px-4 h-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-colors"
                             />
                         </div>
                         
-                        <div className="flex flex-col gap-3 pt-2 border-t border-[oklch(0.28_0.012_260)]">
+                        <div className="flex flex-col gap-3 pt-2 border-t border-border">
                             <button
                                 onClick={handleFetchLocation}
                                 disabled={locating}
-                                className="flex items-center justify-center gap-2 w-full bg-primary/10 text-primary border border-primary/20 rounded-xl px-4 h-11 text-sm font-semibold hover:bg-primary/20 disabled:opacity-50 transition-colors"
+                                className="flex items-center justify-center gap-2 w-full bg-primary/10 text-primary border border-primary/20 rounded-xl px-4 h-12 text-sm font-semibold hover:bg-primary/20 disabled:opacity-50 transition-colors"
                             >
                                 {locating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Navigation className="w-4 h-4" />}
                                 {locating ? "getting location..." : "Use Current Location"}
@@ -334,23 +337,26 @@ function Checkout() {
                             <input
                                 type="text"
                                 placeholder="Area Location (e.g. Indiranagar)"
+                                aria-label="Area location"
                                 value={details.location}
                                 onChange={(e) => setDetails({...details, location: e.target.value})}
-                                className="w-full bg-[oklch(0.24_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 h-11 text-sm outline-none focus:border-primary transition-colors"
+                                className="w-full bg-surface-elevated border border-input rounded-xl px-4 h-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-colors"
                             />
                             <textarea
                                 placeholder="Complete Address (House no, Street)"
+                                aria-label="Complete delivery address"
                                 value={details.address}
                                 onChange={(e) => setDetails({...details, address: e.target.value})}
                                 rows={2}
-                                className="w-full bg-[oklch(0.24_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 py-3 text-sm outline-none focus:border-primary transition-colors resize-none"
+                                className="w-full bg-surface-elevated border border-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-colors resize-none"
                             />
                             <input
                                 type="text"
                                 placeholder="Delivery Instructions (Optional)"
+                                aria-label="Delivery instructions"
                                 value={details.instructions}
                                 onChange={(e) => setDetails({...details, instructions: e.target.value})}
-                                className="w-full bg-[oklch(0.24_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 h-11 text-sm outline-none focus:border-primary transition-colors"
+                                className="w-full bg-surface-elevated border border-input rounded-xl px-4 h-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-colors"
                             />
                         </div>
                     </div>
@@ -359,15 +365,15 @@ function Checkout() {
                 {/* Items summary */}
                 <section>
                     <h2 className="font-display font-bold text-sm mb-2">Order Summary</h2>
-                    <div className="bg-[oklch(0.22_0.012_260)] rounded-2xl p-4 border border-[oklch(0.26_0.012_260)] space-y-2">
-                        <p className="text-[11px] text-[oklch(0.6_0.01_260)] border-b border-[oklch(0.28_0.012_260)] pb-2 mb-2">
+                    <div className="bg-card rounded-2xl p-4 border border-border space-y-3 shadow-sm">
+                        <p className="text-[11px] text-muted-foreground border-b border-border pb-2 mb-2">
                             {totalItems} items • ₹{subtotal} subtotal
                         </p>
                         {items.length === 0 ? (
-                            <p className="text-xs text-[oklch(0.6_0.01_260)] text-center py-2">No items in cart</p>
+                            <p className="text-xs text-muted-foreground text-center py-2">No items in cart</p>
                         ) : items.map(l => (
                             <div key={l._id || l.id || Math.random()} className="flex justify-between text-xs">
-                                <span className="text-[oklch(0.85_0.01_260)] truncate max-w-[200px]">{l.food?.name} × {l.quantity}</span>
+                                <span className="text-foreground truncate max-w-[200px]">{l.food?.name} × {l.quantity}</span>
                                 <span className="font-medium">₹{(l.food?.price || 0) * l.quantity}</span>
                             </div>
                         ))}
@@ -393,17 +399,18 @@ function Checkout() {
                                 <button
                                     key={p.id}
                                     onClick={() => setPaymentId(p.id)}
-                                    className={`w-full text-left flex items-center gap-3 p-3 rounded-2xl border transition ${active ? 'border-primary bg-primary/10' : 'border-[oklch(0.26_0.012_260)] bg-[oklch(0.22_0.012_260)]'
+                                    aria-pressed={active}
+                                    className={`w-full min-h-[72px] text-left flex items-center gap-3 p-3 rounded-2xl border transition ${active ? 'border-primary bg-primary/10' : 'border-border bg-card'
                                         }`}
                                 >
-                                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${active ? 'bg-primary text-primary-foreground' : 'bg-[oklch(0.26_0.012_260)] text-[oklch(0.7_0.01_260)]'}`}>
+                                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${active ? 'bg-primary text-primary-foreground' : 'bg-surface-elevated text-muted-foreground'}`}>
                                         <Icon className="w-4 h-4" />
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <p className="font-semibold text-sm">{p.label}</p>
-                                        <p className="text-[11px] text-[oklch(0.65_0.01_260)]">{p.desc}</p>
+                                        <p className="text-[11px] text-muted-foreground">{p.desc}</p>
                                     </div>
-                                    <div className={`w-4 h-4 rounded-full border-2 ${active ? 'border-primary bg-primary' : 'border-[oklch(0.4_0.01_260)]'}`} />
+                                    <div className={`w-4 h-4 rounded-full border-2 ${active ? 'border-primary bg-primary' : 'border-muted-foreground'}`} />
                                 </button>
                             );
                         })}
@@ -411,12 +418,12 @@ function Checkout() {
                 </section>
 
                 {/* Bill */}
-                <section className="bg-[oklch(0.22_0.012_260)] rounded-2xl p-4 border border-[oklch(0.26_0.012_260)] space-y-2">
+                <section className="bg-card rounded-2xl p-4 border border-border space-y-3 shadow-sm">
                     <h3 className="font-display font-bold text-sm mb-1">Bill Details</h3>
                     <Row label="Item Total" value={`₹${subtotal}`} />
                     <Row label="Delivery Fee" value={`₹${deliveryFee}`} />
                     <Row label="Taxes & Charges" value={`₹${taxes}`} />
-                    <div className="border-t border-[oklch(0.28_0.012_260)] pt-2 mt-1 flex justify-between">
+                    <div className="border-t border-border pt-3 mt-2 flex justify-between">
                         <span className="font-display font-bold text-sm">Grand Total</span>
                         <span className="font-display font-bold text-primary text-base">₹{total}</span>
                     </div>
@@ -429,7 +436,7 @@ function Checkout() {
                     <button
                         onClick={handlePlace}
                         disabled={placing || items.length === 0}
-                        className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-sm shadow-lg shadow-primary/30 hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="w-full min-h-14 py-3 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-sm shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                         {placing ? (
                             <>
@@ -449,7 +456,7 @@ function Checkout() {
 function Row({ label, value }: { label: string; value: string }) {
     return (
         <div className="flex justify-between text-xs">
-            <span className="text-[oklch(0.7_0.01_260)]">{label}</span>
+            <span className="text-muted-foreground">{label}</span>
             <span className="font-medium">{value}</span>
         </div>
     );

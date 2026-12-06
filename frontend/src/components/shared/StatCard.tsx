@@ -13,10 +13,10 @@ interface StatCardProps {
 
 const variantStyles = {
   default: 'bg-card',
-  primary: 'bg-primary/5',
-  success: 'bg-success/5',
-  warning: 'bg-warning/5',
-  destructive: 'bg-destructive/5',
+  primary: 'bg-primary/[0.06]',
+  success: 'bg-success/[0.06]',
+  warning: 'bg-warning/[0.06]',
+  destructive: 'bg-destructive/[0.06]',
 };
 
 const iconVariantStyles = {
@@ -32,19 +32,19 @@ export function StatCard({ title, value, icon: Icon, change, trend, variant = 'd
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`${variantStyles[variant]} rounded-xl border border-border p-5 shadow-sm hover:shadow-md transition-shadow`}
+      className={`${variantStyles[variant]} rounded-2xl border border-border p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg`}
     >
       <div className="flex items-start justify-between">
         <div>
           <p className="text-sm text-muted-foreground font-medium">{title}</p>
-          <p className="text-2xl font-display font-bold text-foreground mt-1">{value}</p>
+          <p className="text-2xl font-display font-bold text-foreground mt-2">{value}</p>
           {change && (
-            <p className={`text-xs mt-1 font-medium ${trend === 'up' ? 'text-success' : trend === 'down' ? 'text-destructive' : 'text-muted-foreground'}`}>
+            <p className={`inline-flex mt-2 rounded-full px-2 py-1 text-xs font-medium ${trend === 'up' ? 'bg-success/10 text-success' : trend === 'down' ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'}`}>
               {change}
             </p>
           )}
         </div>
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconVariantStyles[variant]}`}>
+        <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${iconVariantStyles[variant]}`}>
           <Icon className="w-5 h-5" />
         </div>
       </div>

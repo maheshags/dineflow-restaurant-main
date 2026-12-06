@@ -41,9 +41,9 @@ function UserShell() {
     }
 
     return (
-        <div className="min-h-[100dvh] bg-[oklch(0.16_0.012_260)] text-[oklch(0.95_0.005_260)] flex justify-center font-body">
+        <div className="min-h-[100dvh] bg-background text-foreground flex justify-center font-body">
             {/* App frame — mobile-first, max width like an APK on a phone */}
-            <div className="w-full max-w-[480px] min-h-[100dvh] bg-[oklch(0.18_0.012_260)] relative flex flex-col shadow-2xl">
+            <div className="w-full max-w-[480px] min-h-[100dvh] bg-background relative flex flex-col shadow-2xl overflow-x-hidden">
                 <main className="flex-1 pb-24">
                     <Outlet />
                 </main>
@@ -74,7 +74,7 @@ function BottomNav() {
     const { totalItems } = useCart();
 
     return (
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[oklch(0.20_0.012_260)] border-t border-[oklch(0.28_0.012_260)] backdrop-blur-xl z-40">
+        <nav aria-label="Customer app navigation" className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-background/90 border-t border-border backdrop-blur-xl z-40">
             <div className="flex items-center justify-around px-2 pt-2 pb-3 safe-bottom">
                 {tabs.map(tab => {
                     const isActive = tab.exact
@@ -85,7 +85,8 @@ function BottomNav() {
                         <Link
                             key={tab.to}
                             to={tab.to}
-                            className="flex flex-col items-center gap-1 py-1 px-3 relative min-w-[56px]"
+                            aria-current={isActive ? 'page' : undefined}
+                            className="flex min-h-11 min-w-[56px] flex-col items-center justify-center gap-1 px-2 py-1 relative"
                         >
                             <div className="relative">
                                 {isActive && (

@@ -18,7 +18,8 @@ export function NotificationCenter() {
             {/* Notification Bell Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors group"
+                aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
+                className="relative w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors group"
             >
                 <Bell className="w-5 h-5 text-white/80 group-hover:text-white transition-colors" />
                 {unreadCount > 0 && (
@@ -40,17 +41,18 @@ export function NotificationCenter() {
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95, y: -10 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-96 max-h-96 bg-[#1a1a1a] border border-white/10 rounded-2xl shadow-xl z-50 overflow-hidden flex flex-col"
+                        className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-96 max-h-96 bg-popover text-popover-foreground border border-border rounded-2xl shadow-xl z-50 overflow-hidden flex flex-col"
                     >
                         {/* Header */}
-                        <div className="p-4 border-b border-white/5 flex items-center justify-between bg-[#141414]">
+                        <div className="p-4 border-b border-border flex items-center justify-between bg-card">
                             <div>
                                 <h3 className="font-semibold text-white">Notifications</h3>
                                 <p className="text-xs text-white/50">{unreadCount} unread</p>
                             </div>
                             <button
                                 onClick={() => setIsOpen(false)}
-                                className="p-1 hover:bg-white/10 rounded-lg transition-colors"
+                                aria-label="Close notifications"
+                                className="w-10 h-10 hover:bg-accent rounded-xl transition-colors flex items-center justify-center"
                             >
                                 <X className="w-4 h-4 text-white/60" />
                             </button>
@@ -64,13 +66,13 @@ export function NotificationCenter() {
                                     <p className="text-sm text-white/50">No notifications yet</p>
                                 </div>
                             ) : (
-                                <div className="divide-y divide-white/5">
+                                <div className="divide-y divide-border">
                                     {notifications.map(notif => (
                                         <motion.div
                                             key={notif.id}
                                             initial={{ opacity: 0, x: -20 }}
                                             animate={{ opacity: 1, x: 0 }}
-                                            className={`p-4 cursor-pointer hover:bg-white/5 transition-colors ${
+                                            className={`p-4 cursor-pointer hover:bg-accent/50 transition-colors ${
                                                 !notif.read ? 'bg-primary/10' : ''
                                             }`}
                                             onClick={() => markAsRead(notif.id)}
@@ -80,13 +82,13 @@ export function NotificationCenter() {
                                                     {notificationIcons[notif.type]}
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <h4 className="font-semibold text-sm text-white truncate">
+                                                    <h4 className="font-semibold text-sm text-foreground truncate">
                                                         {notif.title}
                                                     </h4>
-                                                    <p className="text-xs text-white/60 mt-1 line-clamp-2">
+                                                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                                                         {notif.message}
                                                     </p>
-                                                    <p className="text-xs text-white/40 mt-2">
+                                                    <p className="text-xs text-muted-foreground mt-2">
                                                         {formatTime(notif.timestamp)}
                                                     </p>
                                                 </div>
@@ -102,12 +104,12 @@ export function NotificationCenter() {
 
                         {/* Footer Actions */}
                         {notifications.length > 0 && (
-                            <div className="p-3 border-t border-white/5 bg-[#141414] flex gap-2">
+                            <div className="p-3 border-t border-border bg-card flex gap-2">
                                 <button
                                     onClick={() => {
                                         markAllAsRead();
                                     }}
-                                    className="flex-1 px-3 py-2 text-xs font-semibold rounded-lg bg-white/5 text-white hover:bg-white/10 transition-colors"
+                                    className="flex-1 min-h-10 px-3 py-2 text-xs font-semibold rounded-xl bg-muted text-foreground hover:bg-accent transition-colors"
                                 >
                                     Mark all read
                                 </button>
@@ -116,7 +118,7 @@ export function NotificationCenter() {
                                         clearNotifications();
                                         setIsOpen(false);
                                     }}
-                                    className="flex-1 px-3 py-2 text-xs font-semibold rounded-lg bg-destructive/20 text-destructive hover:bg-destructive/30 transition-colors"
+                                    className="flex-1 min-h-10 px-3 py-2 text-xs font-semibold rounded-xl bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors"
                                 >
                                     Clear all
                                 </button>

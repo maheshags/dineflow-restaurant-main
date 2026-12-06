@@ -103,7 +103,7 @@ function OrdersPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center justify-center min-h-[100dvh]">
         <Loader className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
@@ -112,7 +112,7 @@ function OrdersPage() {
   return (
     <>
       <TopNavbar title="Orders" subtitle={`${filtered.length} orders`} />
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         <FilterBar searchValue={search} onSearchChange={setSearch} searchPlaceholder="Search by order ID or customer...">
           <SelectFilter value={statusFilter} onChange={setStatusFilter} placeholder="All Status" options={[
             { value: 'pending', label: 'Pending' }, { value: 'accepted', label: 'Accepted' }, { value: 'preparing', label: 'Preparing' },
@@ -125,9 +125,9 @@ function OrdersPage() {
           ]} />
         </FilterBar>
 
-        <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full min-w-[980px] text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
                   {['Order ID', 'Customer', 'Type', 'Items', 'Amount', 'Pay Status', 'Order Status', 'Delivery', 'Actions'].map(h => (
@@ -136,7 +136,11 @@ function OrdersPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map(order => (
+                {filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan={9} className="px-4 py-12 text-center text-sm text-muted-foreground">No orders match these filters.</td>
+                  </tr>
+                ) : filtered.map(order => (
                   <tr key={order.id} className="border-b border-border/50 hover:bg-accent/30 transition-colors">
                     <td className="px-4 py-3 font-semibold text-foreground">{order.id.slice(-6)}</td>
                     <td className="px-4 py-3 text-foreground">{order.customerName}</td>

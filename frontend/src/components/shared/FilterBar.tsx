@@ -17,7 +17,7 @@ export function FilterBar({ searchValue, onSearchChange, searchPlaceholder = 'Se
           value={searchValue}
           onChange={e => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
-          className="w-full h-10 rounded-lg border border-input bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition"
+          className="w-full h-11 rounded-xl border border-input bg-surface-elevated pl-10 pr-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition"
         />
       </div>
       {children}
@@ -37,7 +37,7 @@ export function SelectFilter({ value, onChange, options, placeholder }: SelectFi
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="h-10 rounded-lg border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition appearance-none cursor-pointer"
+      className="h-11 rounded-xl border border-input bg-surface-elevated px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40 transition appearance-none cursor-pointer"
     >
       {placeholder && <option value="">{placeholder}</option>}
       {options.map(o => (

@@ -165,8 +165,8 @@ function UserSignupPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[oklch(0.16_0.012_260)] text-[oklch(0.95_0.005_260)] flex items-center justify-center py-10 px-4">
-            <div className="w-full max-w-[480px] bg-[oklch(0.18_0.012_260)] rounded-3xl shadow-2xl overflow-hidden relative">
+        <div className="min-h-[100dvh] bg-background text-foreground flex items-center justify-center py-8 px-4">
+            <div className="w-full max-w-[480px] bg-card rounded-2xl border border-border shadow-xl overflow-hidden relative">
                 {/* Decorative elements */}
                 <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-primary/10 blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
@@ -178,7 +178,7 @@ function UserSignupPage() {
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.4 }}
-                            className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.70_0.18_55)] flex items-center justify-center shadow-lg shadow-primary/30"
+                            className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/15"
                         >
                             <UtensilsCrossed className="w-10 h-10 text-primary-foreground" />
                         </motion.div>
@@ -187,13 +187,13 @@ function UserSignupPage() {
                     <h1 className="font-display font-bold text-2xl text-center mb-2">
                         Create your account
                     </h1>
-                    <p className="text-sm text-[oklch(0.65_0.01_260)] text-center">
+                    <p className="text-sm text-muted-foreground text-center">
                         Join Spice Garden and start ordering delicious meals
                     </p>
                     {success && (
-                        <div className="mt-4 p-3 bg-green-900/20 border border-green-500/30 rounded-lg flex items-center gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-green-400" />
-                            <p className="text-sm text-green-400">Account created successfully! Redirecting...</p>
+                        <div className="mt-4 p-3 bg-success/10 border border-success/20 rounded-xl flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-success" />
+                        <p className="text-sm text-success">Account created successfully! Redirecting...</p>
                         </div>
                     )}
                 </div>
@@ -203,19 +203,19 @@ function UserSignupPage() {
                     <form onSubmit={handleSubmit} className="space-y-5">
                         {/* Name Field */}
                         <div>
-                            <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Full Name
                             </label>
                             <div className="relative flex items-center">
-                                <User className="absolute left-3 w-4 h-4 text-[oklch(0.5_0.01_260)]" />
-                                <div className="w-px h-6 bg-[oklch(0.3_0.012_260)] ml-9" />
+                                <User className="absolute left-3 w-4 h-4 text-muted-foreground" />
+                                <div className="w-px h-6 bg-border ml-9" />
                                 <input
                                     type="text"
                                     name="name"
                                     value={formData.name}
                                     onChange={handleChange}
                                     placeholder="e.g. Aarav Sharma"
-                                    className="w-full bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 py-3 pl-12 text-sm outline-none focus:border-primary/60 focus:bg-[oklch(0.25_0.012_260)] transition-all placeholder:text-[oklch(0.45_0.01_260)]"
+                                    className="w-full h-12 bg-surface-elevated border border-input rounded-xl px-4 pl-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-all placeholder:text-muted-foreground"
                                     disabled={success}
                                 />
                             </div>
@@ -226,19 +226,19 @@ function UserSignupPage() {
 
                         {/* Email Field */}
                         <div>
-                            <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Email Address
                             </label>
                             <div className="relative flex items-center">
-                                <Mail className="absolute left-3 w-4 h-4 text-[oklch(0.5_0.01_260)]" />
-                                <div className="w-px h-6 bg-[oklch(0.3_0.012_260)] ml-9" />
+                                <Mail className="absolute left-3 w-4 h-4 text-muted-foreground" />
+                                <div className="w-px h-6 bg-border ml-9" />
                                 <input
                                     type="email"
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     placeholder="your.email@example.com"
-                                    className="w-full bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 py-3 pl-12 text-sm outline-none focus:border-primary/60 focus:bg-[oklch(0.25_0.012_260)] transition-all placeholder:text-[oklch(0.45_0.01_260)]"
+                                    className="w-full h-12 bg-surface-elevated border border-input rounded-xl px-4 pl-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-all placeholder:text-muted-foreground"
                                     disabled={success}
                                 />
                             </div>
@@ -249,49 +249,50 @@ function UserSignupPage() {
 
                         {/* Phone Field */}
                         <div>
-                            <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Phone Number (Optional)
                             </label>
                             <div className="relative flex items-center">
-                                <Phone className="absolute left-3 w-4 h-4 text-[oklch(0.5_0.01_260)]" />
-                                <div className="w-px h-6 bg-[oklch(0.3_0.012_260)] ml-9" />
+                                <Phone className="absolute left-3 w-4 h-4 text-muted-foreground" />
+                                <div className="w-px h-6 bg-border ml-9" />
                                 <input
                                     type="tel"
                                     name="phone"
                                     value={formData.phone}
                                     onChange={handleChange}
                                     placeholder="98765 43210"
-                                    className="w-full bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 py-3 pl-12 text-sm outline-none focus:border-primary/60 focus:bg-[oklch(0.25_0.012_260)] transition-all placeholder:text-[oklch(0.45_0.01_260)]"
+                                    className="w-full h-12 bg-surface-elevated border border-input rounded-xl px-4 pl-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-all placeholder:text-muted-foreground"
                                     disabled={success}
                                 />
                             </div>
                             {phoneError && (
                                 <p className="text-xs text-destructive mt-1 ml-12">{phoneError}</p>
                             )}
-                            <p className="text-[10px] text-[oklch(0.55_0.01_260)] mt-1 ml-12">Indian mobile numbers only (10 digits)</p>
+                            <p className="text-[10px] text-muted-foreground mt-1 ml-12">Indian mobile numbers only (10 digits)</p>
                         </div>
 
                         {/* Password Field */}
                         <div>
-                            <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Password
                             </label>
                             <div className="relative flex items-center">
-                                <Lock className="absolute left-3 w-4 h-4 text-[oklch(0.5_0.01_260)]" />
-                                <div className="w-px h-6 bg-[oklch(0.3_0.012_260)] ml-9" />
+                                <Lock className="absolute left-3 w-4 h-4 text-muted-foreground" />
+                                <div className="w-px h-6 bg-border ml-9" />
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
                                     placeholder="Minimum 6 characters"
-                                    className="w-full bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 py-3 pl-12 pr-12 text-sm outline-none focus:border-primary/60 focus:bg-[oklch(0.25_0.012_260)] transition-all placeholder:text-[oklch(0.45_0.01_260)]"
+                                    className="w-full h-12 bg-surface-elevated border border-input rounded-xl px-4 pl-12 pr-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-all placeholder:text-muted-foreground"
                                     disabled={success}
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 text-[oklch(0.5_0.01_260)] hover:text-[oklch(0.85_0.01_260)] transition-colors"
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    className="absolute right-1 w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                                 >
                                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                 </button>
@@ -303,25 +304,26 @@ function UserSignupPage() {
 
                         {/* Confirm Password Field */}
                         <div>
-                            <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                 Confirm Password
                             </label>
                             <div className="relative flex items-center">
-                                <Lock className="absolute left-3 w-4 h-4 text-[oklch(0.5_0.01_260)]" />
-                                <div className="w-px h-6 bg-[oklch(0.3_0.012_260)] ml-9" />
+                                <Lock className="absolute left-3 w-4 h-4 text-muted-foreground" />
+                                <div className="w-px h-6 bg-border ml-9" />
                                 <input
                                     type={showConfirmPassword ? 'text' : 'password'}
                                     name="confirmPassword"
                                     value={formData.confirmPassword}
                                     onChange={handleChange}
                                     placeholder="Repeat your password"
-                                    className="w-full bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-xl px-4 py-3 pl-12 pr-12 text-sm outline-none focus:border-primary/60 focus:bg-[oklch(0.25_0.012_260)] transition-all placeholder:text-[oklch(0.45_0.01_260)]"
+                                    className="w-full h-12 bg-surface-elevated border border-input rounded-xl px-4 pl-12 pr-12 text-sm outline-none focus:ring-2 focus:ring-ring/40 transition-all placeholder:text-muted-foreground"
                                     disabled={success}
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                    className="absolute right-3 text-[oklch(0.5_0.01_260)] hover:text-[oklch(0.85_0.01_260)] transition-colors"
+                                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                                    className="absolute right-1 w-10 h-10 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                                 >
                                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                 </button>
@@ -335,7 +337,7 @@ function UserSignupPage() {
                         <button
                             type="submit"
                             disabled={loading || success}
-                            className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 shadow-lg shadow-primary/30"
+                            className="w-full min-h-12 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2 shadow-sm"
                         >
                             {loading ? (
                                 <>
@@ -352,7 +354,7 @@ function UserSignupPage() {
 
                         {/* Terms */}
                         <div className="text-center mt-6">
-                            <p className="text-[10px] text-[oklch(0.55_0.01_260)] leading-relaxed">
+                            <p className="text-[10px] text-muted-foreground leading-relaxed">
                                 By creating an account, you agree to our Terms & Privacy Policy
                             </p>
                         </div>

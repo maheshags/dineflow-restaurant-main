@@ -49,8 +49,8 @@ function LoadingScreen() {
     const Icon = icons[iconIndex];
 
     return (
-        <div className="min-h-[100dvh] bg-[oklch(0.16_0.012_260)] text-[oklch(0.95_0.005_260)] flex justify-center font-body">
-            <div className="w-full max-w-[480px] min-h-[100dvh] bg-[oklch(0.18_0.012_260)] relative flex flex-col items-center justify-center px-8 overflow-hidden shadow-2xl">
+        <div className="min-h-[100dvh] bg-background text-foreground flex justify-center font-body">
+            <div className="w-full max-w-[480px] min-h-[100dvh] bg-background relative flex flex-col items-center justify-center px-8 overflow-hidden shadow-2xl">
                 {/* Ambient blobs */}
                 <motion.div
                     className="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-primary/15 blur-3xl"
@@ -58,7 +58,7 @@ function LoadingScreen() {
                     transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                 />
                 <motion.div
-                    className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-[oklch(0.70_0.18_55)]/10 blur-3xl"
+                    className="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-primary/10 blur-3xl"
                     animate={{ scale: [1.1, 1, 1.1], opacity: [0.4, 0.7, 0.4] }}
                     transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                 />
@@ -81,7 +81,7 @@ function LoadingScreen() {
                         transition={{ duration: 2, repeat: Infinity, ease: 'easeOut', delay: 0.6 }}
                     />
                     <motion.div
-                        className="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-primary to-[oklch(0.70_0.18_55)] flex items-center justify-center shadow-2xl shadow-primary/40"
+                        className="relative w-24 h-24 rounded-3xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20"
                         animate={{ rotate: [0, -8, 8, 0] }}
                         transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
                     >
@@ -113,7 +113,7 @@ function LoadingScreen() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -12 }}
                             transition={{ duration: 0.4 }}
-                            className="text-sm text-[oklch(0.7_0.01_260)] text-center absolute"
+                            className="text-sm text-muted-foreground text-center absolute"
                         >
                             {messages[msgIndex]}
                         </motion.p>
@@ -121,9 +121,9 @@ function LoadingScreen() {
                 </div>
 
                 {/* Progress bar */}
-                <div className="relative z-10 w-56 h-1.5 rounded-full bg-[oklch(0.24_0.012_260)] overflow-hidden">
+                <div className="relative z-10 w-56 h-1.5 rounded-full bg-surface-elevated overflow-hidden">
                     <motion.div
-                        className="h-full bg-gradient-to-r from-primary to-[oklch(0.78_0.18_55)] rounded-full"
+                        className="h-full bg-primary rounded-full"
                         style={{ width: `${progress}%` }}
                         transition={{ ease: 'linear' }}
                     />

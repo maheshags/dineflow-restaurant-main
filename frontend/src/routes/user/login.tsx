@@ -135,10 +135,10 @@ function UserLoginPage() {
     };
 
     return (
-        <div className="min-h-[100dvh] bg-[oklch(0.16_0.012_260)] text-[oklch(0.95_0.005_260)] flex justify-center font-body">
-            <div className="w-full max-w-[480px] min-h-[100dvh] bg-[oklch(0.18_0.012_260)] relative flex flex-col shadow-2xl overflow-hidden">
+        <div className="min-h-[100dvh] bg-background text-foreground flex justify-center font-body">
+            <div className="w-full max-w-[480px] min-h-[100dvh] bg-background relative flex flex-col shadow-2xl overflow-hidden">
                 {/* Decorative blobs */}
-                <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-primary/10 blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+                <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-primary/8 blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
                 <div className="absolute bottom-32 left-0 w-64 h-64 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
 
                 {/* Top bar */}
@@ -146,7 +146,7 @@ function UserLoginPage() {
                     {step === 'otp' && (
                         <button
                             onClick={() => { setStep('phone'); setOtp(['', '', '', '']); setError(''); }}
-                            className="w-10 h-10 rounded-full bg-[oklch(0.24_0.012_260)] flex items-center justify-center"
+                            className="w-11 h-11 rounded-xl bg-surface-elevated border border-border flex items-center justify-center"
                             aria-label="Back"
                         >
                             <ArrowLeft className="w-4 h-4" />
@@ -160,14 +160,14 @@ function UserLoginPage() {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.4 }}
-                        className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.70_0.18_55)] flex items-center justify-center shadow-lg shadow-primary/30"
+                        className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/15"
                     >
                         <UtensilsCrossed className="w-8 h-8 text-primary-foreground" />
                     </motion.div>
                     <h1 className="font-display font-bold text-3xl mt-5 leading-tight">
                         {step === 'phone' ? <>Welcome to<br /><span className="text-primary">Spice Garden</span></> : 'Verify it’s you'}
                     </h1>
-                    <p className="text-sm text-[oklch(0.65_0.01_260)] mt-2">
+                    <p className="text-sm text-muted-foreground mt-2">
                         {step === 'phone'
                             ? 'Sign in with your phone to start ordering delicious meals.'
                             : <>We’ve sent a 4-digit code to <span className="text-[oklch(0.9_0.01_260)] font-medium">+91 {phone}</span></>}
@@ -185,34 +185,34 @@ function UserLoginPage() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.25 }}
-                                className="space-y-5"
+                                className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-sm"
                             >
                                 <div>
-                                    <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                         Your name
                                     </label>
-                                    <div className="flex items-center gap-2 bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-2xl px-4 h-14 focus-within:border-primary/60 transition">
+                                    <div className="flex items-center gap-2 bg-surface-elevated border border-input rounded-xl px-4 h-14 focus-within:ring-2 focus-within:ring-ring/40 transition">
                                         <User className="w-4 h-4 text-primary" />
-                                        <div className="w-px h-6 bg-[oklch(0.3_0.012_260)]" />
+                                        <div className="w-px h-6 bg-border" />
                                         <input
                                             type="text"
                                             value={name}
                                             onChange={e => { setName(e.target.value.slice(0, 40)); setError(''); }}
                                             placeholder="e.g. Aarav Sharma"
-                                            className="flex-1 bg-transparent outline-none text-base placeholder:text-[oklch(0.45_0.01_260)]"
+                                            className="flex-1 min-w-0 bg-transparent outline-none text-base placeholder:text-muted-foreground"
                                             autoFocus
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-2">
+                                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                                         Phone number
                                     </label>
-                                    <div className="flex items-center gap-2 bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] rounded-2xl px-4 h-14 focus-within:border-primary/60 transition">
+                                    <div className="flex items-center gap-2 bg-surface-elevated border border-input rounded-xl px-4 h-14 focus-within:ring-2 focus-within:ring-ring/40 transition">
                                         <Phone className="w-4 h-4 text-primary" />
-                                        <span className="text-sm font-medium text-[oklch(0.85_0.01_260)]">+91</span>
-                                        <div className="w-px h-6 bg-[oklch(0.3_0.012_260)]" />
+                                        <span className="text-sm font-medium text-foreground">+91</span>
+                                        <div className="w-px h-6 bg-border" />
                                         <input
                                             type="tel"
                                             inputMode="numeric"
@@ -220,7 +220,7 @@ function UserLoginPage() {
                                             value={phone}
                                             onChange={e => { setPhone(e.target.value.replace(/\D/g, '').slice(0, 10)); setError(''); }}
                                             placeholder="98765 43210"
-                                            className="flex-1 bg-transparent outline-none text-base placeholder:text-[oklch(0.45_0.01_260)] tracking-wider"
+                                            className="flex-1 min-w-0 bg-transparent outline-none text-base placeholder:text-muted-foreground tracking-wider"
                                         />
                                     </div>
                                 </div>
@@ -237,14 +237,14 @@ function UserLoginPage() {
                                     {sending ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending OTP...</> : 'Send OTP'}
                                 </button>
 
-                                <p className="text-[11px] text-[oklch(0.55_0.01_260)] text-center leading-relaxed pt-2">
+                                <p                                 className="text-[11px] text-muted-foreground text-center leading-relaxed pt-2">
                                     By continuing, you agree to our{' '}
                                     <span className="text-primary">Terms</span> &{' '}
                                     <span className="text-primary">Privacy Policy</span>
                                 </p>
 
                                 <div className="text-center mt-2">
-                                    <p className="text-xs text-[oklch(0.6_0.01_260)]">
+                                    <p className="text-xs text-muted-foreground">
                                         New here?{' '}
                                         <Link to="/user/signup" className="text-primary font-semibold hover:underline">
                                             Create an account
@@ -260,10 +260,10 @@ function UserLoginPage() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: 20 }}
                                 transition={{ duration: 0.25 }}
-                                className="space-y-6"
+                                className="space-y-6 rounded-2xl border border-border bg-card p-5 shadow-sm"
                             >
                                 <div>
-                                    <label className="block text-xs font-medium uppercase tracking-wider text-[oklch(0.6_0.01_260)] mb-3">
+                                    <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                                         Enter OTP
                                     </label>
                                     <div className="flex items-center justify-between gap-3">
@@ -277,7 +277,7 @@ function UserLoginPage() {
                                                 value={d}
                                                 onChange={e => handleOtpChange(i, e.target.value)}
                                                 onKeyDown={e => handleOtpKey(i, e)}
-                                                className="w-full aspect-square max-w-[68px] rounded-2xl bg-[oklch(0.22_0.012_260)] border border-[oklch(0.28_0.012_260)] text-center text-2xl font-display font-bold text-primary outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition"
+                                                className={`w-full aspect-square max-w-[68px] rounded-2xl bg-surface-elevated border text-center text-2xl font-display font-bold text-primary outline-none focus:ring-2 focus:ring-primary/40 transition ${d ? 'border-primary/50' : 'border-input'}`}
                                             />
                                         ))}
                                     </div>
@@ -285,7 +285,7 @@ function UserLoginPage() {
 
                                 <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-xl px-3 py-2.5">
                                     <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                                    <p className="text-xs text-[oklch(0.8_0.01_260)]">
+                                    <p className="text-xs text-foreground/85">
                                         Demo OTP is <span className="font-bold text-primary">1234</span>
                                     </p>
                                 </div>
@@ -317,7 +317,7 @@ function UserLoginPage() {
                                 </div>
 
                                 <div className="text-center mt-2">
-                                    <p className="text-xs text-[oklch(0.6_0.01_260)]">
+                                    <p className="text-xs text-muted-foreground">
                                         New user?{' '}
                                         <Link to="/user/signup" className="text-primary font-semibold hover:underline">
                                             Create an account
@@ -330,7 +330,7 @@ function UserLoginPage() {
                 </div>
 
                 <div className="relative z-10 px-6 pb-8 text-center">
-                    <p className="text-[11px] text-[oklch(0.45_0.01_260)]">
+                    <p className="text-[11px] text-muted-foreground">
                         Spice Garden · Order. Track. Enjoy.
                     </p>
                 </div>

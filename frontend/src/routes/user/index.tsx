@@ -129,18 +129,18 @@ function UserHome() {
     return (
         <div className="pb-24">
             {/* Header */}
-            <header className="px-5 pt-8 pb-4 bg-gradient-to-b from-[oklch(0.22_0.015_260)] to-transparent">
+            <header className="px-5 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-4 bg-gradient-to-b from-surface-elevated/70 to-transparent">
                 <div className="flex items-center justify-between">
                     <div>
-                        <div className="flex items-center gap-1.5 text-xs text-[oklch(0.65_0.01_260)]">
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             <MapPin className="w-3 h-3 text-primary" />
                             Deliver to
                         </div>
-                        <p className="font-display font-semibold text-sm mt-0.5 truncate max-w-[200px]">
+                        <p className="font-display font-semibold text-sm mt-0.5 truncate max-w-[220px]">
                             {locationName}
                         </p>
                     </div>
-                    <button className="relative w-10 h-10 rounded-full bg-[oklch(0.24_0.012_260)] flex items-center justify-center">
+                    <button aria-label="Notifications" className="relative w-11 h-11 rounded-xl bg-surface-elevated border border-border flex items-center justify-center">
                         <Bell className="w-4 h-4 text-[oklch(0.85_0.01_260)]" />
                         <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
                     </button>
@@ -159,16 +159,16 @@ function UserHome() {
                 )}
 
                 <div className="mt-5">
-                    <h1 className="font-display text-2xl font-bold leading-tight">
+                    <h1 className="font-display text-[1.75rem] font-bold leading-tight tracking-tight">
                         Hey {displayName} 👋<br />
                         <span className="text-primary">What are you</span> craving?
                     </h1>
                 </div>
 
                 {/* Search */}
-                <Link to="/user/menu" search={{}} className="mt-5 flex items-center gap-3 bg-[oklch(0.24_0.012_260)] rounded-2xl px-4 h-12">
-                    <Search className="w-4 h-4 text-[oklch(0.6_0.01_260)]" />
-                    <span className="text-sm text-[oklch(0.55_0.01_260)] flex-1">Search biryani, pizza, dosa…</span>
+                <Link to="/user/menu" search={{}} className="mt-5 flex items-center gap-3 bg-surface-elevated border border-border rounded-xl px-4 h-12">
+                    <Search className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground flex-1">Search biryani, pizza, dosa…</span>
                 </Link>
             </header>
 
@@ -203,7 +203,7 @@ function UserHome() {
                                 search={{ category: cat.id }}
                                 className="flex-shrink-0 w-20 flex flex-col items-center gap-2"
                             >
-                                <div className="w-16 h-16 rounded-2xl bg-[oklch(0.24_0.012_260)] flex items-center justify-center text-3xl">
+                                <div className="w-16 h-16 rounded-2xl bg-card border border-border flex items-center justify-center text-3xl">
                                     {cat.image}
                                 </div>
                                 <span className="text-[11px] text-center text-[oklch(0.85_0.01_260)] font-medium leading-tight">{cat.name}</span>
@@ -229,10 +229,10 @@ function UserHome() {
                                 initial={{ opacity: 0, x: 20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: i * 0.05 }}
-                                className="flex-shrink-0 w-44 bg-[oklch(0.22_0.012_260)] rounded-3xl overflow-hidden border border-[oklch(0.26_0.012_260)]"
+                                className="flex-shrink-0 w-44 bg-card rounded-2xl overflow-hidden border border-border shadow-sm"
                             >
-                                <div className="relative h-28 bg-[oklch(0.24_0.012_260)]">
-                                    <img src={food.image} alt={food.name} className="w-full h-full object-cover" />
+                                <div className="relative h-28 bg-surface-elevated">
+                                    <img src={food.image} alt={food.name} loading="lazy" className="w-full h-full object-cover" />
                                     <div className="absolute top-2 left-2 bg-black/60 backdrop-blur text-white text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
                                         <Star className="w-2.5 h-2.5 fill-warning text-warning" />
                                         {food.rating}
@@ -240,12 +240,13 @@ function UserHome() {
                                 </div>
                                 <div className="p-3">
                                     <h3 className="font-semibold text-sm truncate">{food.name}</h3>
-                                    <p className="text-[10px] text-[oklch(0.6_0.01_260)] mt-0.5 truncate">{food.category}</p>
+                                    <p className="text-[10px] text-muted-foreground mt-0.5 truncate">{food.category}</p>
                                     <div className="flex items-center justify-between mt-2">
                                         <span className="font-display font-bold text-sm text-primary">₹{food.price}</span>
                                         <button
                                             onClick={() => addItem(food)}
-                                            className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-base font-bold hover:bg-primary/90 transition-colors"
+                                            aria-label={`Add ${food.name} to cart`}
+                                            className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold hover:bg-primary/90 transition-colors"
                                         >
                                             +
                                         </button>
@@ -267,23 +268,23 @@ function UserHome() {
                     </div>
                     <div className="space-y-3">
                         {trending.map(food => (
-                            <div key={food.id} className="flex gap-3 bg-[oklch(0.22_0.012_260)] rounded-2xl p-3 border border-[oklch(0.26_0.012_260)]">
-                                <img src={food.image} alt={food.name} className="w-20 h-20 rounded-xl object-cover" />
+                            <div key={food.id} className="flex gap-3 bg-card rounded-2xl p-3 border border-border shadow-sm">
+                                <img src={food.image} alt={food.name} loading="lazy" className="w-20 h-20 rounded-xl object-cover bg-surface-elevated" />
                                 <div className="flex-1 min-w-0">
                                     <h3 className="font-semibold text-sm truncate">{food.name}</h3>
-                                    <p className="text-[11px] text-[oklch(0.6_0.01_260)] mt-0.5 line-clamp-1">{food.description}</p>
+                                    <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{food.description}</p>
                                     <div className="flex items-center gap-2 mt-1.5">
                                         <div className="flex items-center gap-1 text-[11px] text-warning">
                                             <Star className="w-3 h-3 fill-current" /> {food.rating}
                                         </div>
-                                        <span className="text-[10px] text-[oklch(0.55_0.01_260)]">• {food.totalOrders} orders</span>
+                                        <span className="text-[10px] text-muted-foreground">• {food.totalOrders} orders</span>
                                     </div>
                                 </div>
                                 <div className="flex flex-col items-end justify-between">
                                     <span className="font-display font-bold text-sm text-primary">₹{food.price}</span>
                                     <button
                                         onClick={() => addItem(food)}
-                                        className="px-3 py-1 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
+                                        className="min-h-11 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
                                     >
                                         ADD
                                     </button>

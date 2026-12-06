@@ -69,7 +69,7 @@ function InventoryPage() {
   return (
     <>
       <TopNavbar title="Inventory" subtitle="Manage stock levels" />
-      <div className="p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-6">
         {/* Error State */}
         {error && (
           <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/20 flex items-center justify-between">
@@ -102,8 +102,9 @@ function InventoryPage() {
           ]} />
         </FilterBar>
 
-        <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[800px] text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/30">
                 {['Item', 'Category', 'Current Stock', 'Min Threshold', 'Status', 'Last Updated', 'Actions'].map(h => (
@@ -112,7 +113,11 @@ function InventoryPage() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map(item => (
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="px-4 py-12 text-center text-sm text-muted-foreground">No inventory items match these filters.</td>
+                </tr>
+              ) : filtered.map(item => (
                 <tr key={item.id} className="border-b border-border/50 hover:bg-accent/30 transition-colors">
                   <td className="px-4 py-3 font-medium text-foreground">{item.foodName}</td>
                   <td className="px-4 py-3 text-muted-foreground">{item.category}</td>
@@ -137,6 +142,7 @@ function InventoryPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
           </>
         )}

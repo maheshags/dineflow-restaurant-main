@@ -28,9 +28,9 @@ function DashboardLayout() {
   if (!isAdmin) return null;
 
   return (
-    <div className="flex min-h-screen w-full bg-background">
+    <div className="flex min-h-[100dvh] w-full bg-background">
       <AppSidebar />
-      <main className="flex-1 flex flex-col min-w-0">
+      <main className="flex-1 flex flex-col min-w-0 pt-14 lg:pt-0">
         <Outlet />
       </main>
     </div>

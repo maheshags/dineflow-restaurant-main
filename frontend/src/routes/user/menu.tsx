@@ -157,23 +157,24 @@ function UserMenu() {
     };
 
     return (
-        <div>
+        <div className="pb-28">
             {/* Header */}
-            <header className="sticky top-0 z-30 bg-[oklch(0.18_0.012_260)]/95 backdrop-blur-xl border-b border-[oklch(0.26_0.012_260)] px-5 pt-6 pb-3">
+            <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-5 pt-[calc(env(safe-area-inset-top)+1rem)] pb-3">
                 <div className="flex items-center gap-3">
-                    <Link to="/user" className="w-9 h-9 rounded-full bg-[oklch(0.24_0.012_260)] flex items-center justify-center">
+                    <Link to="/user" aria-label="Back to home" className="w-11 h-11 rounded-xl bg-surface-elevated border border-border flex items-center justify-center">
                         <ArrowLeft className="w-4 h-4" />
                     </Link>
                     <h1 className="font-display font-bold text-lg flex-1">Our Menu</h1>
                 </div>
 
-                <div className="mt-3 flex items-center gap-2 bg-[oklch(0.24_0.012_260)] rounded-2xl px-4 h-11">
-                    <Search className="w-4 h-4 text-[oklch(0.6_0.01_260)]" />
+                <div className="mt-3 flex items-center gap-2 bg-surface-elevated border border-border rounded-xl px-4 h-12">
+                    <Search className="w-4 h-4 text-muted-foreground" />
                     <input
+                        type="search"
                         value={query}
                         onChange={e => setQuery(e.target.value)}
                         placeholder="Search dishes…"
-                        className="flex-1 bg-transparent outline-none text-sm placeholder:text-[oklch(0.55_0.01_260)]"
+                        className="flex-1 bg-transparent outline-none text-sm placeholder:text-muted-foreground"
                     />
                 </div>
 
@@ -194,21 +195,21 @@ function UserMenu() {
             {/* List */}
             <div className="px-5 pt-4 space-y-3 pb-24">
                 {loadingFoods && (
-                    <div className="flex flex-col items-center justify-center py-10">
+                    <div className="flex flex-col items-center justify-center py-10 rounded-2xl border border-border bg-card">
                         <Loader2 className="w-6 h-6 text-primary animate-spin" />
-                        <p className="text-sm text-[oklch(0.6_0.01_260)] mt-3">Loading menu...</p>
+                        <p className="text-sm text-muted-foreground mt-3">Loading menu...</p>
                     </div>
                 )}
                 
                 {errorFoods && (
-                    <div className="flex flex-col items-center justify-center py-10">
+                    <div className="flex flex-col items-center justify-center py-10 rounded-2xl border border-destructive/20 bg-destructive/5">
                         <AlertCircle className="w-8 h-8 text-destructive mb-3" />
-                        <p className="text-sm text-[oklch(0.6_0.01_260)]">{errorFoods}</p>
+                        <p className="text-sm text-muted-foreground">{errorFoods}</p>
                     </div>
                 )}
                 
                 {!loadingFoods && !errorFoods && (
-                    <p className="text-xs text-[oklch(0.6_0.01_260)]">{filtered.length} dishes available</p>
+                    <p className="text-xs text-muted-foreground">{filtered.length} dishes available</p>
                 )}
                 
                 <AnimatePresence mode="popLayout">
@@ -224,10 +225,10 @@ function UserMenu() {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0 }}
-                                className="flex gap-3 bg-[oklch(0.22_0.012_260)] rounded-2xl p-3 border border-[oklch(0.26_0.012_260)]"
+                                className="flex gap-3 bg-card rounded-2xl p-3 border border-border shadow-sm"
                             >
-                                <div className="relative w-24 h-24 flex-shrink-0">
-                                    <img src={food.image} alt={food.name} className={`w-full h-full rounded-xl object-cover ${outOfStock ? 'grayscale opacity-70' : ''}`} />
+                                <div className="relative w-20 h-20 flex-shrink-0">
+                                    <img src={food.image} alt={food.name} loading="lazy" className={`w-full h-full rounded-xl object-cover bg-surface-elevated ${outOfStock ? 'grayscale opacity-70' : ''}`} />
                                     {food.bestseller && !outOfStock && (
                                         <span className="absolute -top-1 -left-1 bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                                             BEST
@@ -237,15 +238,15 @@ function UserMenu() {
                                 <div className="flex-1 min-w-0 flex flex-col">
                                     <h3 className="font-semibold text-sm">{food.name}</h3>
                                     <div className="flex items-center gap-2 mt-0.5">
-                                        <p className="text-[10px] text-[oklch(0.6_0.01_260)] truncate">{food.category}</p>
-                                        <p className="text-[10px] text-[oklch(0.6_0.01_260)] truncate">• Stock: {food.stock}</p>
+                                        <p className="text-[10px] text-muted-foreground truncate">{food.category}</p>
+                                        <p className="text-[10px] text-muted-foreground truncate">• Stock: {food.stock}</p>
                                     </div>
-                                    <p className="text-[11px] text-[oklch(0.6_0.01_260)] mt-0.5 line-clamp-1">{food.description}</p>
+                                    <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{food.description}</p>
                                     <div className="flex items-center gap-2 mt-auto">
                                         <div className="flex items-center gap-1 text-[11px] text-warning">
                                             <Star className="w-3 h-3 fill-current" /> {food.rating > 0 ? food.rating.toFixed(1) : "New"}
                                         </div>
-                                        <span className="text-[10px] text-[oklch(0.55_0.01_260)]">• {food.totalOrders}+ orders</span>
+                                        <span className="text-[10px] text-muted-foreground">• {food.totalOrders}+ orders</span>
                                     </div>
                                 </div>
                                 <div className="flex flex-col items-end justify-between">
@@ -259,20 +260,21 @@ function UserMenu() {
                                     ) : qty === 0 ? (
                                         <button
                                             onClick={() => handleAdd(food.id)}
-                                            className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
+                                            className="min-h-11 px-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
                                         >
                                             ADD
                                         </button>
                                     ) : (
-                                        <div className="flex items-center gap-1.5 bg-primary/15 rounded-lg p-1">
-                                            <button onClick={() => handleDecrement(food.id)} className="w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary">
+                                        <div className="flex items-center gap-1 bg-primary/10 rounded-xl p-1">
+                                            <button aria-label={`Remove one ${food.name}`} onClick={() => handleDecrement(food.id)} className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary">
                                                 <Minus className="w-3 h-3" />
                                             </button>
                                             <span className="text-xs font-bold text-primary w-4 text-center">{qty}</span>
-                                            <button 
+                                            <button
+                                                aria-label={`Add one ${food.name}`}
                                                 onClick={() => handleAdd(food.id)} 
                                                 disabled={outOfStock}
-                                                className="w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary disabled:opacity-50"
+                                                className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary disabled:opacity-50"
                                             >
                                                 <Plus className="w-3 h-3" />
                                             </button>
@@ -287,7 +289,7 @@ function UserMenu() {
                 {!loadingFoods && !errorFoods && filtered.length === 0 && (
                     <div className="text-center py-16">
                         <p className="text-4xl mb-3">🔍</p>
-                        <p className="text-sm text-[oklch(0.6_0.01_260)]">No dishes found</p>
+                        <p className="text-sm text-muted-foreground">No dishes found</p>
                     </div>
                 )}
             </div>
@@ -295,7 +297,7 @@ function UserMenu() {
             {/* Floating cart summary if items exist */}
             {cartItems.length > 0 && (
                 <div className="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-5 z-40">
-                    <Link to="/user/cart" className="flex items-center justify-between w-full bg-primary text-primary-foreground px-5 py-4 rounded-2xl shadow-lg shadow-primary/30">
+                    <Link to="/user/cart" className="flex min-h-14 items-center justify-between w-full bg-primary text-primary-foreground px-5 py-3 rounded-2xl shadow-lg shadow-primary/20">
                         <div className="flex items-center gap-2">
                             <span className="font-display font-bold bg-white/20 rounded-lg px-2.5 py-1 text-sm">{cartItems.reduce((acc, curr) => acc + curr.quantity, 0)} Items</span>
                         </div>
@@ -313,9 +315,9 @@ function CatChip({ label, active, onClick }: { label: string; active: boolean; o
     return (
         <button
             onClick={onClick}
-            className={`flex-shrink-0 px-4 h-9 rounded-full text-xs font-semibold transition-colors ${active
+            className={`flex-shrink-0 px-4 min-h-10 rounded-full text-xs font-semibold transition-colors ${active
                 ? 'bg-primary text-primary-foreground'
-                : 'bg-[oklch(0.24_0.012_260)] text-[oklch(0.85_0.01_260)] border border-[oklch(0.28_0.012_260)]'
+                : 'bg-surface-elevated text-foreground border border-border'
                 }`}
         >
             {label}

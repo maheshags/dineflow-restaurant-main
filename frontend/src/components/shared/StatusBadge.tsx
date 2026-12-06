@@ -6,12 +6,12 @@ interface StatusBadgeProps {
 }
 
 const variantMap: Record<string, string> = {
-  default: 'bg-primary/10 text-primary',
-  success: 'bg-success/10 text-success',
-  warning: 'bg-warning/10 text-warning',
-  destructive: 'bg-destructive/10 text-destructive',
-  info: 'bg-info/10 text-info',
-  muted: 'bg-muted text-muted-foreground',
+  default: 'bg-primary/10 text-primary border-primary/20',
+  success: 'bg-success/10 text-success border-success/20',
+  warning: 'bg-warning/10 text-warning border-warning/20',
+  destructive: 'bg-destructive/10 text-destructive border-destructive/20',
+  info: 'bg-info/10 text-info border-info/20',
+  muted: 'bg-muted text-muted-foreground border-border',
 };
 
 const statusToVariant: Record<string, string> = {
@@ -47,7 +47,7 @@ const statusToVariant: Record<string, string> = {
 export function StatusBadge({ status, variant }: StatusBadgeProps) {
   const v = variant || statusToVariant[status] || 'default';
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${variantMap[v]}`}>
+    <span className={`inline-flex items-center border px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${variantMap[v]}`}>
       {status.replace(/[-_]/g, ' ')}
     </span>
   );

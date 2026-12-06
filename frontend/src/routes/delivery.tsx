@@ -42,9 +42,9 @@ function DeliveryShell() {
     }
 
     return (
-        <div className="min-h-screen bg-[#0A0A0A] text-white flex justify-center font-body">
+        <div className="min-h-[100dvh] bg-background text-foreground flex justify-center font-body">
             {/* App frame — mobile-first, max width like an APK on a phone */}
-            <div className="w-full max-w-[480px] min-h-screen bg-[#0A0A0A] relative flex flex-col shadow-2xl">
+            <div className="w-full max-w-[480px] min-h-[100dvh] bg-background relative flex flex-col shadow-2xl overflow-x-hidden">
                 <main className="flex-1 pb-24">
                     <Outlet />
                 </main>
@@ -71,7 +71,7 @@ function BottomNav() {
     const location = useLocation();
 
     return (
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/5 border-t border-white/10 backdrop-blur-xl z-40">
+        <nav aria-label="Delivery app navigation" className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-background/90 border-t border-border backdrop-blur-xl z-40">
             <div className="flex items-center justify-around px-2 pt-2 pb-3 safe-bottom">
                 {tabs.map(tab => {
                     const isActive = tab.exact
@@ -82,7 +82,8 @@ function BottomNav() {
                         <Link
                             key={tab.to}
                             to={tab.to}
-                            className="flex flex-col items-center gap-1 py-1 px-3 relative min-w-[56px]"
+                            aria-current={isActive ? 'page' : undefined}
+                            className="flex min-h-11 min-w-[72px] flex-col items-center justify-center gap-1 px-3 py-1 relative"
                         >
                             <div className="relative">
                                 {isActive && (

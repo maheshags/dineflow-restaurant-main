@@ -125,7 +125,7 @@ function UserCart() {
 
     if (pageLoading) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
+            <div className="min-h-[80dvh] flex items-center justify-center">
                 <Loader2 className="w-8 h-8 text-primary animate-spin" />
             </div>
         );
@@ -133,22 +133,22 @@ function UserCart() {
 
     return (
         <div>
-            <header className="sticky top-0 z-30 bg-[oklch(0.18_0.012_260)]/95 backdrop-blur-xl border-b border-[oklch(0.26_0.012_260)] px-5 pt-6 pb-3">
+            <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-5 pt-[calc(env(safe-area-inset-top)+1rem)] pb-3">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <Link to="/user" className="w-9 h-9 rounded-full bg-[oklch(0.24_0.012_260)] flex items-center justify-center">
+                        <Link to="/user" aria-label="Back to home" className="w-11 h-11 rounded-xl bg-surface-elevated border border-border flex items-center justify-center">
                             <ArrowLeft className="w-4 h-4" />
                         </Link>
                         <div className="flex-1">
                             <h1 className="font-display font-bold text-lg">My Cart</h1>
-                            <p className="text-[11px] text-[oklch(0.6_0.01_260)]">{totalItems} items</p>
+                            <p className="text-xs text-muted-foreground">{totalItems} items</p>
                         </div>
                     </div>
                     {items.length > 0 && (
                         <button 
                             onClick={handleClearCart}
                             disabled={loadingIds["clear"]}
-                            className="bg-destructive/10 text-destructive text-xs font-semibold px-3 py-1.5 flex items-center gap-1.5 rounded-lg hover:bg-destructive/20 disabled:opacity-50 transition-colors"
+                            className="min-h-10 bg-destructive/10 text-destructive text-xs font-semibold px-3 flex items-center gap-1.5 rounded-xl hover:bg-destructive/20 disabled:opacity-50 transition-colors"
                         >
                             {loadingIds["clear"] ? <Loader2 className="w-3 h-3 animate-spin" /> : <Trash2 className="w-3 h-3" />}
                             Clear
@@ -163,19 +163,19 @@ function UserCart() {
                         <AlertCircle className="w-9 h-9 text-destructive" />
                     </div>
                     <h2 className="font-display font-bold text-lg mt-5 text-destructive">Error loading cart</h2>
-                    <p className="text-sm text-[oklch(0.6_0.01_260)] mt-1">{error}</p>
-                    <button onClick={fetchCart} className="inline-block mt-6 px-6 py-3 rounded-full bg-[oklch(0.24_0.012_260)] text-sm font-semibold">
+                    <p className="text-sm text-muted-foreground mt-1">{error}</p>
+                    <button onClick={fetchCart} className="inline-block mt-6 min-h-11 px-6 rounded-full bg-surface-elevated border border-border text-sm font-semibold">
                         Retry
                     </button>
                 </div>
             ) : items.length === 0 ? (
                 <div className="px-5 py-20 text-center">
-                    <div className="w-20 h-20 rounded-full bg-[oklch(0.24_0.012_260)] flex items-center justify-center mx-auto">
-                        <ShoppingBag className="w-9 h-9 text-[oklch(0.5_0.01_260)]" />
+                    <div className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
+                        <ShoppingBag className="w-9 h-9 text-primary" />
                     </div>
                     <h2 className="font-display font-bold text-lg mt-5">Your cart is empty</h2>
-                    <p className="text-sm text-[oklch(0.6_0.01_260)] mt-1">Browse our delicious menu and add some food</p>
-                    <Link to="/user/menu" search={{}} className="inline-block mt-6 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
+                    <p className="text-sm text-muted-foreground mt-1">Browse our delicious menu and add some food</p>
+                    <Link to="/user/menu" search={{}} className="inline-flex items-center mt-6 min-h-11 px-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
                         Browse Menu
                     </Link>
                 </div>
@@ -197,34 +197,34 @@ function UserCart() {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, x: -50 }}
-                                        className="flex gap-3 bg-[oklch(0.22_0.012_260)] rounded-2xl p-3 border border-[oklch(0.26_0.012_260)] relative"
+                                        className="flex gap-3 bg-card rounded-2xl p-3 border border-border shadow-sm relative"
                                     >
                                         {isLoading && (
-                                            <div className="absolute inset-0 bg-[oklch(0.18_0.012_260)]/60 backdrop-blur-[1px] z-10 flex items-center justify-center rounded-2xl">
+                                            <div className="absolute inset-0 bg-background/60 backdrop-blur-[1px] z-10 flex items-center justify-center rounded-2xl">
                                                 <Loader2 className="w-5 h-5 text-primary animate-spin" />
                                             </div>
                                         )}
                                         
-                                        <img src={food.image || 'https://via.placeholder.com/80'} alt={food.name} className="w-20 h-20 rounded-xl object-cover" />
+                                        <img src={food.image || 'https://via.placeholder.com/80'} alt={food.name} loading="lazy" className="w-20 h-20 rounded-xl object-cover bg-surface-elevated" />
                                         <div className="flex-1 min-w-0 flex flex-col">
                                             <h3 className="font-semibold text-sm truncate">{food.name}</h3>
-                                            <p className="text-[11px] text-[oklch(0.6_0.01_260)] mt-0.5">{food.category?.name || typeof food.category === 'string' ? food.category : 'Food'}</p>
+                                            <p className="text-[11px] text-muted-foreground mt-0.5">{food.category?.name || typeof food.category === 'string' ? food.category : 'Food'}</p>
                                             <div className="mt-auto">
                                                 <span className="font-display font-bold text-sm text-primary inline-block">₹{food.price}</span>
-                                                <span className="text-[10px] text-[oklch(0.6_0.01_260)] ml-1.5 hidden lg:inline">x {line.quantity}</span>
-                                                <p className="text-[11px] font-semibold text-[oklch(0.85_0.01_260)] mt-0.5">Subtotal: ₹{itemSubtotal}</p>
+                                                <span className="text-[10px] text-muted-foreground ml-1.5 hidden lg:inline">x {line.quantity}</span>
+                                                <p className="text-[11px] font-semibold text-foreground mt-0.5">Subtotal: ₹{itemSubtotal}</p>
                                             </div>
                                         </div>
                                         <div className="flex flex-col items-end justify-between">
-                                            <button onClick={() => handleRemoveItem(foodId)} className="text-[oklch(0.5_0.01_260)] hover:text-destructive transition-colors pb-2">
+                                            <button aria-label={`Remove ${food.name} from cart`} onClick={() => handleRemoveItem(foodId)} className="w-10 h-10 text-muted-foreground hover:text-destructive transition-colors flex items-center justify-center">
                                                 <Trash2 className="w-4 h-4" />
                                             </button>
-                                            <div className="flex items-center gap-1.5 bg-primary/15 rounded-lg p-1">
-                                                <button onClick={() => updateQuantity(foodId, line.quantity - 1)} className="w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary">
+                                            <div className="flex items-center gap-1 bg-primary/10 rounded-xl p-1">
+                                                <button aria-label={`Decrease ${food.name} quantity`} onClick={() => updateQuantity(foodId, line.quantity - 1)} className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary">
                                                     <Minus className="w-3 h-3" />
                                                 </button>
                                                 <span className="text-xs font-bold text-primary w-5 text-center">{line.quantity}</span>
-                                                <button onClick={() => updateQuantity(foodId, line.quantity + 1)} className="w-6 h-6 rounded bg-primary/20 flex items-center justify-center text-primary">
+                                                <button aria-label={`Increase ${food.name} quantity`} onClick={() => updateQuantity(foodId, line.quantity + 1)} className="w-9 h-9 rounded-lg bg-primary/15 flex items-center justify-center text-primary">
                                                     <Plus className="w-3 h-3" />
                                                 </button>
                                             </div>
@@ -237,7 +237,7 @@ function UserCart() {
 
                     {/* Coupon */}
                     <div className="px-5 mt-4">
-                        <button className="w-full flex items-center gap-3 bg-[oklch(0.22_0.012_260)] border border-dashed border-primary/40 rounded-2xl px-4 py-3">
+                        <button className="w-full min-h-12 flex items-center gap-3 bg-card border border-dashed border-primary/40 rounded-2xl px-4 py-3">
                             <Tag className="w-4 h-4 text-primary" />
                             <span className="text-sm font-medium flex-1 text-left">Apply Coupon</span>
                             <span className="text-xs text-primary font-semibold">SPICE40</span>
@@ -246,12 +246,12 @@ function UserCart() {
 
                     {/* Bill */}
                     <div className="px-5 mt-4 mb-32">
-                        <div className="bg-[oklch(0.22_0.012_260)] rounded-2xl p-4 border border-[oklch(0.26_0.012_260)] space-y-2">
+                        <div className="bg-card rounded-2xl p-4 border border-border space-y-3 shadow-sm">
                             <h3 className="font-display font-bold text-sm mb-2">Bill Details</h3>
                             <Row label="Item Total" value={`₹${subtotal}`} />
                             <Row label="Delivery Fee" value={`₹${deliveryFee}`} />
                             <Row label="Taxes & Charges" value={`₹${taxes}`} />
-                            <div className="border-t border-[oklch(0.28_0.012_260)] pt-2 mt-2 flex justify-between">
+                            <div className="border-t border-border pt-3 mt-2 flex justify-between">
                                 <span className="font-display font-bold">Grand Total</span>
                                 <span className="font-display font-bold text-primary text-lg">₹{total}</span>
                             </div>
@@ -263,7 +263,7 @@ function UserCart() {
                         <button
                             onClick={() => navigate({ to: '/user/checkout' })}
                             disabled={totalItems === 0}
-                            className="w-full h-13 py-4 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-sm flex items-center justify-between px-5 shadow-lg shadow-primary/30 hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="w-full min-h-14 py-3 rounded-2xl bg-primary text-primary-foreground font-display font-bold text-sm flex items-center justify-between px-5 shadow-lg shadow-primary/20 hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                             <span>₹{total} • Proceed</span>
                             <span className="bg-white/20 rounded-lg px-3 py-1 text-xs">Checkout →</span>
@@ -278,7 +278,7 @@ function UserCart() {
 function Row({ label, value }: { label: string; value: string }) {
     return (
         <div className="flex justify-between text-xs">
-            <span className="text-[oklch(0.7_0.01_260)]">{label}</span>
+            <span className="text-muted-foreground">{label}</span>
             <span className="font-medium">{value}</span>
         </div>
     );

@@ -56,23 +56,21 @@ function DeliveryHome() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0A0A0A] text-white font-body pb-20">
-            {/* Header Area */}
-            <div className="bg-gradient-to-b from-primary/20 to-transparent pt-12 pb-6 px-6 rounded-b-[2.5rem]">
+        <div className="min-h-[100dvh] bg-background text-foreground font-body pb-20">
+            <div className="bg-gradient-to-b from-primary/10 via-background to-background pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-6 px-5">
                 <div className="flex justify-between items-center mb-6">
                     <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shadow-[0_0_15px_rgba(var(--primary),0.3)]">
-                            <User className="w-6 h-6 text-primary" />
+                        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                            <User className="w-6 h-6 text-primary" strokeWidth={1.8} />
                         </div>
                         <div>
-                            <p className="text-xs text-white/60 font-medium uppercase tracking-wider">Welcome back,</p>
-                            <h1 className="text-xl font-display font-bold text-white">{user?.name || 'Partner'}</h1>
+                            <p className="text-xs text-muted-foreground font-medium">Welcome back</p>
+                            <h1 className="text-xl font-display font-bold text-foreground">{user?.name || 'Partner'}</h1>
                         </div>
                     </div>
                     <NotificationCenter />
                 </div>
 
-                {/* Stats Strip */}
                 <div className="grid grid-cols-3 gap-3">
                     <StatTile label="Active" value={active.length} tint="primary" icon={<Package className="w-4 h-4" />} />
                     <StatTile label="Done" value={completed.length} tint="success" icon={<CheckCircle2 className="w-4 h-4" />} />
@@ -82,16 +80,16 @@ function DeliveryHome() {
 
             <div className="px-5 mt-6">
                 {/* Tabs */}
-                <div className="flex p-1 rounded-2xl bg-white/5 border border-white/10 mb-6 backdrop-blur-sm relative z-10">
+                <div className="flex p-1 rounded-2xl bg-card border border-border mb-6 relative z-10">
                     {tabs.map(t => (
                         <button
                             key={t.value}
                             onClick={() => setTab(t.value)}
-                            className={`flex-1 h-10 rounded-xl text-sm font-semibold transition-all duration-300 relative ${tab === t.value ? 'text-white' : 'text-white/40 hover:text-white/60'
+                            className={`flex-1 min-h-11 rounded-xl text-sm font-semibold transition-all duration-200 relative ${tab === t.value ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                                 }`}
                         >
                             {tab === t.value && (
-                                <motion.div layoutId="delivery-tab" className="absolute inset-0 bg-primary rounded-xl shadow-[0_0_15px_rgba(var(--primary),0.3)]" />
+                                <motion.div layoutId="delivery-tab" className="absolute inset-0 bg-primary rounded-xl" />
                             )}
                             <span className="relative z-10">{t.label} {t.value === 'active' && active.length > 0 && `(${active.length})`}</span>
                         </button>
@@ -105,13 +103,13 @@ function DeliveryHome() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="rounded-3xl bg-white/5 border border-white/10 p-10 text-center flex flex-col items-center justify-center mt-10"
+                            className="rounded-2xl bg-card border border-border p-9 text-center flex flex-col items-center justify-center mt-6"
                         >
-                            <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mb-4 border border-white/10">
-                                <Bike className="w-10 h-10 text-white/30" />
+                            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 border border-primary/15">
+                                <Bike className="w-8 h-8 text-primary/70" />
                             </div>
-                            <h3 className="text-lg font-bold text-white mb-2">No {tab} orders</h3>
-                            <p className="text-sm text-white/50 max-w-[200px] leading-relaxed">
+                            <h3 className="text-lg font-bold text-foreground mb-2">No {tab} orders</h3>
+                            <p className="text-sm text-muted-foreground max-w-[240px] leading-relaxed">
                                 {tab === 'active' ? 'You have no pending deliveries. Wait for new assignments.' : 'You haven\'t completed any deliveries yet.'}
                             </p>
                         </motion.div>
@@ -128,13 +126,13 @@ function DeliveryHome() {
 
 function StatTile({ label, value, icon, tint }: { label: string; value: number | string; icon: React.ReactNode; tint: 'primary' | 'success' | 'warning' }) {
     const tintMap = {
-        primary: 'bg-primary/20 text-primary border-primary/30',
-        success: 'bg-[#10b981]/20 text-[#10b981] border-[#10b981]/30',
-        warning: 'bg-[#f59e0b]/20 text-[#f59e0b] border-[#f59e0b]/30',
+        primary: 'bg-primary/10 text-primary border-primary/20',
+        success: 'bg-success/10 text-success border-success/20',
+        warning: 'bg-warning/10 text-warning border-warning/20',
     };
     return (
-        <div className={`rounded-2xl border backdrop-blur-md p-3.5 flex flex-col items-center justify-center text-center ${tintMap[tint]}`}>
-            <div className="mb-2">{icon}</div>
+        <div className={`min-h-[96px] rounded-2xl border bg-card p-3 flex flex-col items-center justify-center text-center ${tintMap[tint]}`}>
+            <div className="w-8 h-8 rounded-lg bg-current/10 flex items-center justify-center mb-2">{icon}</div>
             <p className="text-xl font-display font-bold leading-none mb-1">{value}</p>
             <p className="text-[10px] uppercase tracking-wider font-semibold opacity-80">{label}</p>
         </div>
@@ -142,9 +140,9 @@ function StatTile({ label, value, icon, tint }: { label: string; value: number |
 }
 
 function statusTone(s: OrderStatus) {
-    if (s === 'out-for-delivery') return 'bg-[#f59e0b]/20 text-[#f59e0b] border-[#f59e0b]/30';
-    if (s === 'delivered' || s === 'completed') return 'bg-[#10b981]/20 text-[#10b981] border-[#10b981]/30';
-    return 'bg-primary/20 text-primary border-primary/30';
+    if (s === 'out-for-delivery') return 'bg-warning/10 text-warning border-warning/20';
+    if (s === 'delivered' || s === 'completed') return 'bg-success/10 text-success border-success/20';
+    return 'bg-primary/10 text-primary border-primary/20';
 }
 
 function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (order: Order) => void }) {
@@ -175,18 +173,18 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="rounded-[2rem] bg-[#141414] border border-white/5 overflow-hidden shadow-xl"
+            className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm"
         >
             {/* Fake Map Background Header */}
-            <div className="relative h-24 bg-[#1a1a1a] w-full overflow-hidden flex items-center justify-center border-b border-white/5">
+            <div className="relative h-20 bg-surface-elevated w-full overflow-hidden flex items-center justify-center border-b border-border">
                 {/* Dummy map pattern */}
-                <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '16px 16px' }}></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141414] to-transparent"></div>
+                <div className="absolute inset-0 opacity-[0.06] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '18px 18px' }}></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent"></div>
 
                 <div className="relative z-10 w-full px-5 flex justify-between items-center">
                     <div>
                         <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-mono text-white/70 tracking-widest uppercase">
-                            #{order.id.slice(-6)}
+                            #{order.id.slice(-6).toUpperCase()}
                         </span>
                     </div>
                     <span className={`px-3 py-1.5 rounded-full text-xs font-bold capitalize border backdrop-blur-md ${statusTone(order.orderStatus)} shadow-lg`}>
@@ -202,13 +200,13 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
                         <p className="text-[11px] text-white/50 uppercase tracking-wider mb-1">Delivering to</p>
                         <h2 className="text-xl font-display font-bold text-white leading-tight">{order.customerName}</h2>
                     </div>
-                    <button onClick={callCustomer} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors">
+                    <button aria-label="Call customer" onClick={callCustomer} className="w-11 h-11 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors">
                         <Phone className="w-4 h-4" />
                     </button>
                 </div>
 
                 {/* Address Box */}
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/10 to-transparent border border-primary/20 p-4 mb-5">
+                <div className="relative overflow-hidden rounded-2xl bg-primary/[0.06] border border-primary/15 p-4 mb-5">
                     <div className="flex gap-3 relative z-10">
                         <div className="mt-0.5">
                             <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
@@ -218,7 +216,7 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
                         <div className="flex-1 min-w-0">
                             <p className="text-sm text-white/90 leading-relaxed font-medium">{order.deliveryAddress || 'No address provided'}</p>
                         </div>
-                        <button onClick={openMap} className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/30 shrink-0 hover:scale-105 transition-transform">
+                        <button aria-label="Open directions" onClick={openMap} className="w-11 h-11 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0 hover:scale-105 transition-transform">
                             <Navigation className="w-5 h-5" />
                         </button>
                     </div>
@@ -234,30 +232,30 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
 
                 {/* Order Meta info */}
                 <div className="grid grid-cols-3 gap-3 mb-5">
-                    <div className="rounded-xl bg-white/5 border border-white/5 p-3">
-                        <div className="flex items-center gap-1.5 text-white/50 mb-1">
+                    <div className="rounded-xl bg-surface-elevated border border-border p-3">
+                        <div className="flex items-center gap-1.5 text-muted-foreground mb-1">
                             {payIcon} <span className="text-[10px] uppercase font-bold tracking-wider">{order.paymentMethod}</span>
                         </div>
                         <p className={`font-semibold text-sm ${order.paymentStatus === 'paid' ? 'text-[#10b981]' : 'text-[#f59e0b]'}`}>
                             {order.paymentStatus === 'paid' ? 'Paid' : 'To Collect'}
                         </p>
                     </div>
-                    <div className="rounded-xl bg-white/5 border border-white/5 p-3">
-                        <div className="flex items-center gap-1.5 text-white/50 mb-1">
+                    <div className="rounded-xl bg-surface-elevated border border-border p-3">
+                        <div className="flex items-center gap-1.5 text-muted-foreground mb-1">
                             <Package className="w-4 h-4" /> <span className="text-[10px] uppercase font-bold tracking-wider">Items</span>
                         </div>
-                        <p className="font-semibold text-white text-sm">{order.items.length} items</p>
+                        <p className="font-semibold text-foreground text-sm">{order.items.length} items</p>
                     </div>
-                    <div className="rounded-xl bg-white/5 border border-white/5 p-3">
-                        <div className="flex items-center gap-1.5 text-white/50 mb-1">
+                    <div className="rounded-xl bg-surface-elevated border border-border p-3">
+                        <div className="flex items-center gap-1.5 text-muted-foreground mb-1">
                             <IndianRupee className="w-4 h-4" /> <span className="text-[10px] uppercase font-bold tracking-wider">Total</span>
                         </div>
-                        <p className="font-semibold text-white text-sm font-display">₹{order.totalAmount}</p>
+                        <p className="font-semibold text-foreground text-sm font-display">₹{order.totalAmount}</p>
                     </div>
                 </div>
 
                 {/* Expand Items */}
-                <button onClick={() => setExpanded(!expanded)} className="w-full py-2 flex items-center justify-center gap-2 text-xs font-semibold text-white/40 hover:text-white/70 transition-colors mb-4">
+                <button onClick={() => setExpanded(!expanded)} className="w-full min-h-11 flex items-center justify-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors mb-3">
                     {expanded ? 'Hide Items' : 'View Order Items'}
                     {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
@@ -270,7 +268,7 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
                             exit={{ height: 0, opacity: 0 }}
                             className="overflow-hidden"
                         >
-                            <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 mb-5 space-y-3">
+                            <div className="bg-surface-elevated border border-border rounded-2xl p-4 mb-5 space-y-3">
                                 {order.items.map((it, i) => (
                                     <div key={i} className="flex justify-between items-center text-sm">
                                         <div className="flex items-center gap-2">
@@ -281,12 +279,12 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
                                     </div>
                                 ))}
                                 {order.notes && (
-                                    <div className="mt-3 p-3 rounded-xl bg-[#f59e0b]/10 border border-[#f59e0b]/20">
-                                        <p className="text-[10px] uppercase text-[#f59e0b] font-bold mb-1">Customer Note</p>
-                                        <p className="text-sm text-[#f59e0b]/90">{order.notes}</p>
+                                    <div className="mt-3 p-3 rounded-xl bg-warning/10 border border-warning/20">
+                                        <p className="text-[10px] uppercase text-warning font-bold mb-1">Customer Note</p>
+                                        <p className="text-sm text-warning">{order.notes}</p>
                                     </div>
                                 )}
-                                <div className="text-xs text-white/40 flex items-center gap-1 pt-2 border-t border-white/5 mt-2">
+                                <div className="text-xs text-muted-foreground flex items-center gap-1 pt-2 border-t border-border mt-2">
                                     <Clock className="w-3 h-3" /> Placed {new Date(order.createdAt).toLocaleString()}
                                 </div>
                             </div>
@@ -299,7 +297,7 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
                     {!isDone && order.orderStatus !== 'out-for-delivery' && (
                         <button
                             onClick={() => next('out-for-delivery', 'Marked as Out for Delivery!')}
-                            className="w-full h-14 rounded-2xl bg-gradient-to-r from-primary to-primary/80 text-primary-foreground text-base font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(var(--primary),0.4)] hover:scale-[1.02] transition-transform"
+                            className="w-full h-14 rounded-2xl bg-primary text-primary-foreground text-base font-bold flex items-center justify-center gap-2 shadow-sm hover:brightness-110 active:scale-[0.98] transition-all"
                         >
                             <Bike className="w-5 h-5" /> Start Delivery
                         </button>
@@ -307,7 +305,7 @@ function OrderCard({ order, onOrderUpdated }: { order: Order; onOrderUpdated: (o
                     {order.orderStatus === 'out-for-delivery' && (
                         <button
                             onClick={() => next('delivered', 'Order successfully delivered!')}
-                            className="w-full h-14 rounded-2xl bg-gradient-to-r from-[#10b981] to-[#059669] text-white text-base font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:scale-[1.02] transition-transform"
+                            className="w-full h-14 rounded-2xl bg-success text-success-foreground text-base font-bold flex items-center justify-center gap-2 shadow-sm hover:brightness-110 active:scale-[0.98] transition-all"
                         >
                             <CheckCircle2 className="w-5 h-5" /> Mark as Delivered
                         </button>
