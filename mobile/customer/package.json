@@ -2,8 +2,7 @@
   "name": "dineflow-customer-android",
   "private": true,
   "scripts": {
-    "android:sync": "cap sync android",
-    "android:debug": "cap sync android && cd android && chcp 65001 > nul && gradlew.bat assembleDebug"
+    "android:sync": "cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",
