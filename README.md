@@ -8,7 +8,7 @@ and restaurant analytics through three integrated applications and a centralized
 ## 🌐 Live Demo
 
 ### Admin Dashboard
- link: https://dineflow-restaurant-git-main-maheshas-projects-71c3e9a6.vercel.app/
+ link: https://dineflow-restaurant.vercel.app/
 
 ## 📱 Android Applications
 

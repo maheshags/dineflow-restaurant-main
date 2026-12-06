@@ -3,7 +3,7 @@
   "appName": "DineFlow Delivery",
   "webDir": "www",
   "server": {
-    "url": "https://dineflow-restaurant-git-main-maheshas-projects-71c3e9a6.vercel.app/delivery/login",
+    "url": "https://dineflow-restaurant.vercel.app/delivery/login",
     "cleartext": false
   }
 }

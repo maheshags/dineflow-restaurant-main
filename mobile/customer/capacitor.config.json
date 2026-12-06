@@ -3,7 +3,7 @@
   "appName": "DineFlow Customer",
   "webDir": "www",
   "server": {
-    "url": "https://dineflow-restaurant-git-main-maheshas-projects-71c3e9a6.vercel.app/user/login",
+    "url": "https://dineflow-restaurant.vercel.app/user/login",
     "cleartext": false
   }
 }
