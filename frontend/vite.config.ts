@@ -8,6 +8,7 @@ import path from "path";
 export default defineConfig({
   plugins: [tanstackStart(), nitro({ preset: "vercel" }), tailwindcss(), viteReact()],
   build: {
+    target: "chrome83",
     rolldownOptions: {
       onLog(level, log, defaultHandler) {
         const text = `${log.code ?? ""} ${log.message ?? ""} ${log.id ?? ""}`.replaceAll("\\", "/");
