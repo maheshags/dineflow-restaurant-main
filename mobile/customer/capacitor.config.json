@@ -1,6 +1,6 @@
 {
   "appId": "com.dineflow.customer",
-  "appName": "DineFlow Customer",
+  "appName": "Spice",
   "webDir": "www",
   "server": {
     "url": "https://dineflow-restaurant.vercel.app/user/login",

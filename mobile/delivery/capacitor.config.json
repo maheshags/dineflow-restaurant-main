@@ -1,6 +1,6 @@
 {
   "appId": "com.dineflow.delivery",
-  "appName": "DineFlow Delivery",
+  "appName": "Rider",
   "webDir": "www",
   "server": {
     "url": "https://dineflow-restaurant.vercel.app/delivery/login",
