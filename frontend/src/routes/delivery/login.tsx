@@ -50,7 +50,7 @@ function DeliveryLoginPage() {
                                 type="tel"
                                 value={phone}
                                 onChange={e => setPhone(e.target.value)}
-                                placeholder="9000000001"
+                                placeholder="Enter your phone number"
                                 className="w-full h-12 rounded-xl bg-[oklch(0.22_0.015_260)] border border-[oklch(0.28_0.015_260)] pl-10 pr-3 text-sm text-[oklch(0.95_0.005_260)] placeholder:text-[oklch(0.5_0.01_260)] focus:outline-none focus:border-primary transition-colors"
                             />
                         </div>
@@ -63,7 +63,7 @@ function DeliveryLoginPage() {
                                 type={show ? 'text' : 'password'}
                                 value={password}
                                 onChange={e => setPassword(e.target.value)}
-                                placeholder="••••••••"
+                                placeholder="Enter your password"
                                 className="w-full h-12 rounded-xl bg-[oklch(0.22_0.015_260)] border border-[oklch(0.28_0.015_260)] pl-10 pr-10 text-sm text-[oklch(0.95_0.005_260)] placeholder:text-[oklch(0.5_0.01_260)] focus:outline-none focus:border-primary transition-colors"
                             />
                             <button type="button" onClick={() => setShow(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[oklch(0.6_0.01_260)]">
@@ -84,11 +84,6 @@ function DeliveryLoginPage() {
                         {loading ? 'Signing in...' : 'Sign In'}
                     </button>
                 </form>
-
-                <div className="mt-6 p-3 rounded-xl bg-[oklch(0.22_0.015_260)] border border-[oklch(0.28_0.015_260)]">
-                    <p className="text-xs text-[oklch(0.65_0.01_260)] mb-1">Demo credentials</p>
-                    <p className="text-xs text-[oklch(0.85_0.005_260)]">Phone: <span className="font-mono">9000000001</span> · Password: <span className="font-mono">pass1234</span></p>
-                </div>
             </div>
         </div>
     );

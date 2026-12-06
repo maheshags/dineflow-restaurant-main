@@ -24,13 +24,6 @@ export const apiCall = async (
     headers,
   });
 
-  // If unauthorized, redirect to login
-  if (response.status === 401) {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("adminData");
-    window.location.href = "/";
-  }
-
   return response;
 };
 

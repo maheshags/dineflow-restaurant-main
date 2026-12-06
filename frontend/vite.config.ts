@@ -7,9 +7,26 @@ import path from "path";
 
 export default defineConfig({
   plugins: [tanstackStart(), nitro({ preset: "vercel" }), tailwindcss(), viteReact()],
+  build: {
+    rolldownOptions: {
+      onLog(level, log, defaultHandler) {
+        const text = `${log.code ?? ""} ${log.message ?? ""} ${log.id ?? ""}`.replaceAll("\\", "/");
+
+        if (
+          level === "warn" &&
+          text.includes("MODULE_LEVEL_DIRECTIVE") &&
+          text.includes("node_modules/")
+        ) {
+          return;
+        }
+
+        defaultHandler(level, log);
+      },
+    },
+  },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
 });

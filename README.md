@@ -20,6 +20,31 @@ and restaurant analytics through three integrated applications and a centralized
 
 [Download Delivery Partner APK](https://drive.google.com/file/d/1rB2Gy59SG1pDe_zYpoqr6cNHpTStMoWc/view?usp=sharing)
 
+### Build APKs with Capacitor
+
+The Android wrappers open the customer and delivery login routes on the deployed website and require an internet connection.
+
+On Windows, install Android Studio with its Android SDK, then run these commands from the repository root. In Android Studio, choose **Build > Build APK(s)** for each project:
+
+```powershell
+Set-Location mobile\customer
+npm install
+npx cap sync android
+npx cap open android
+
+Set-Location ..\delivery
+npm install
+npx cap sync android
+npx cap open android
+```
+
+The installable debug APKs are generated at:
+
+- `mobile\customer\android\app\build\outputs\apk\debug\app-debug.apk`
+- `mobile\delivery\android\app\build\outputs\apk\debug\app-debug.apk`
+
+These debug APKs are signed for testing and sideloading; publishing to Google Play requires a release signing keystore.
+
 ---
 
 ## 🔑 Demo Credentials

@@ -35,7 +35,13 @@ function DeliveryHome() {
             const data = await deliveryService.getOrders();
             setOrders(data);
         } catch (err) {
-            toast.error(err instanceof Error ? err.message : 'Failed to load delivery orders');
+            const message = err instanceof Error ? err.message : '';
+            if (/authorized|token|401|unauthenticated/i.test(message)) {
+                deliveryService.clearSession();
+                window.location.href = '/delivery/login';
+                return;
+            }
+            toast.error(message || 'Failed to load delivery orders');
         }
     };
 

@@ -1,4 +1,5 @@
-import { Bell, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
+import { useNavigate } from '@tanstack/react-router';
 
 interface TopNavbarProps {
   title: string;
@@ -6,6 +7,8 @@ interface TopNavbarProps {
 }
 
 export function TopNavbar({ title, subtitle }: TopNavbarProps) {
+  const navigate = useNavigate();
+
   return (
     <header className="h-16 bg-card border-b border-border flex items-center justify-between px-6 sticky top-0 z-20">
       <div>
@@ -21,13 +24,14 @@ export function TopNavbar({ title, subtitle }: TopNavbarProps) {
             className="h-9 w-56 rounded-lg border border-input bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition"
           />
         </div>
-        <button className="relative w-9 h-9 rounded-lg border border-input bg-background flex items-center justify-center hover:bg-accent transition-colors">
-          <Bell className="w-4 h-4 text-muted-foreground" />
-          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">3</span>
-        </button>
-        <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm cursor-pointer">
+        <button
+          type="button"
+          aria-label="Open admin profile"
+          onClick={() => navigate({ to: '/dashboard/settings' })}
+          className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm cursor-pointer hover:opacity-90 transition-opacity"
+        >
           RK
-        </div>
+        </button>
       </div>
     </header>
   );
